@@ -776,5 +776,470 @@
     ],
     "answer": 1,
     "explanation": "下請法は親事業者による不当な支払遅延・減額・返品などから下請事業者を保護する。IT業界での多重請負構造でも重要。"
-  }
+  },
+  { "id": 68, "category": "基礎理論", "difficulty": "基本", "question": "2進数 10110 を10進数に変換したものはどれか。", "choices": ["18", "20", "22", "26"], "answer": 2, "explanation": "10110(2) = 16+0+4+2+0 = 22" },
+  { "id": 69, "category": "基礎理論", "difficulty": "基本", "question": "16進数の 2A を10進数で表したものはどれか。", "choices": ["32", "40", "42", "50"], "answer": 2, "explanation": "2A(16) = 2×16 + 10 = 32 + 10 = 42" },
+  { "id": 70, "category": "基礎理論", "difficulty": "基本", "question": "ド・モルガンの法則で、NOT(A AND B) と等しいものはどれか。", "choices": ["NOT A AND NOT B", "NOT A OR NOT B", "A OR B", "A AND B"], "answer": 1, "explanation": "¬(A∧B) = ¬A∨¬B がド・モルガンの法則。NOTの分配でAND⇔ORが入れ替わる。" },
+  { "id": 71, "category": "基礎理論", "difficulty": "応用", "question": "32ビット単精度浮動小数点 (IEEE754) の構成として正しいものはどれか。", "choices": ["符号1 + 指数7 + 仮数24", "符号1 + 指数8 + 仮数23", "符号1 + 指数11 + 仮数20", "符号2 + 指数8 + 仮数22"], "answer": 1, "explanation": "IEEE754 単精度は 符号1 + 指数8 + 仮数23 = 32ビット。倍精度は 1+11+52=64ビット。" },
+  { "id": 72, "category": "基礎理論", "difficulty": "基本", "question": "8ビット符号なし整数で表現できる最大値はどれか。", "choices": ["127", "128", "255", "256"], "answer": 2, "explanation": "符号なし8ビットは 0〜2⁸−1 = 0〜255。符号付き2の補数なら −128〜127。" },
+  { "id": 73, "category": "基礎理論", "difficulty": "応用", "question": "シャノンのエントロピー H = −Σ p(x) log₂ p(x) で、確率が全て等しい4事象の情報量はどれか。", "choices": ["1ビット", "2ビット", "3ビット", "4ビット"], "answer": 1, "explanation": "4事象が等確率 (各 1/4) なら H = −4×(1/4)log₂(1/4) = log₂4 = 2ビット。" },
+  { "id": 74, "category": "基礎理論", "difficulty": "基本", "question": "左1ビットの論理シフトを施すと、元の値はどう変化するか。", "choices": ["1/2倍", "2倍", "1/4倍", "4倍"], "answer": 1, "explanation": "左1ビットシフトは「2倍」(2進数の桁上がり)。右1ビットシフトは1/2倍。" },
+  { "id": 75, "category": "基礎理論", "difficulty": "応用", "question": "命題「P → Q」(PならばQ) の対偶として正しいものはどれか。", "choices": ["Q → P", "¬P → ¬Q", "¬Q → ¬P", "P ∧ ¬Q"], "answer": 2, "explanation": "対偶は ¬Q → ¬P で、元の命題と真偽が一致する。逆 (Q→P) や裏 (¬P→¬Q) は元と一致しない。" },
+  { "id": 76, "category": "基礎理論", "difficulty": "基本", "question": "文字コード UTF-8 の特徴として正しいものはどれか。", "choices": ["1文字固定2バイト", "1文字固定4バイト", "1〜4バイトの可変長", "ASCII互換ではない"], "answer": 2, "explanation": "UTF-8 は 1〜4バイト可変長。ASCIIと互換 (US-ASCIIコードは1バイトで同一)。Web・ファイルの事実上の標準。" },
+  { "id": 77, "category": "基礎理論", "difficulty": "基本", "question": "確率0.5で起こる独立事象を2回繰り返したとき、2回とも起こる確率はどれか。", "choices": ["0.25", "0.5", "0.75", "1.0"], "answer": 0, "explanation": "独立事象の同時確率は積。0.5 × 0.5 = 0.25。" },
+
+  { "id": 78, "category": "アルゴリズム", "difficulty": "基本", "question": "先入れ先出し (FIFO) のデータ構造はどれか。", "choices": ["スタック", "キュー", "木", "ヒープ"], "answer": 1, "explanation": "キューは FIFO (First In First Out)、スタックは LIFO。ヒープは優先度付きキュー実装に使う。" },
+  { "id": 79, "category": "アルゴリズム", "difficulty": "応用", "question": "幅優先探索 (BFS) で未探索ノードを管理するのに適したデータ構造はどれか。", "choices": ["スタック", "キュー", "ハッシュ", "ヒープ"], "answer": 1, "explanation": "BFS は近い順に辿るのでキュー。DFS はスタック (または再帰)、ダイクストラは優先度付きキュー (ヒープ)。" },
+  { "id": 80, "category": "アルゴリズム", "difficulty": "応用", "question": "n要素のマージソートの最悪計算量はどれか。", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"], "answer": 1, "explanation": "マージソートは常に O(n log n)。安定ソートで最悪ケースも性能保証あり。追加メモリ O(n) が必要。" },
+  { "id": 81, "category": "アルゴリズム", "difficulty": "応用", "question": "クイックソートの最悪計算量はどれか。", "choices": ["O(n)", "O(n log n)", "O(n²)", "O(n³)"], "answer": 2, "explanation": "クイックソートは平均 O(n log n) だが、ピボット選択が悪い (ソート済み入力等) と O(n²) に劣化する。" },
+  { "id": 82, "category": "アルゴリズム", "difficulty": "基本", "question": "配列から特定要素を線形探索で見つける最良計算量はどれか。", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "answer": 0, "explanation": "最良は先頭にある場合で O(1)。平均・最悪は O(n)。" },
+  { "id": 83, "category": "アルゴリズム", "difficulty": "応用", "question": "n×n の2重ループに O(log n) の処理が入った場合の全体計算量はどれか。", "choices": ["O(n)", "O(n log n)", "O(n² log n)", "O(n³)"], "answer": 2, "explanation": "外側 n × 内側 n × 処理 log n = n² log n。計算量の積の原則。" },
+  { "id": 84, "category": "アルゴリズム", "difficulty": "基本", "question": "深さ優先探索 (DFS) の実装で一般的に使われるのはどれか。", "choices": ["キュー", "スタック (または再帰)", "ハッシュ", "ヒープ"], "answer": 1, "explanation": "DFS は遡って辿るのでスタック的に動く。再帰関数で書くと呼び出しスタックがその役割を果たす。" },
+  { "id": 85, "category": "アルゴリズム", "difficulty": "応用", "question": "ハッシュテーブルで衝突が多発したときの最悪計算量はどれか。", "choices": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "answer": 2, "explanation": "全要素が同じハッシュ値 (= 1チェインに集中) になると線形探索と同等で O(n)。良いハッシュ関数選択が重要。" },
+  { "id": 86, "category": "アルゴリズム", "difficulty": "基本", "question": "挿入ソートの特徴として正しいものはどれか。", "choices": [
+      "最悪 O(n log n) で安定",
+      "ほぼ整列済みデータに対して高速 (O(n) に近い)",
+      "常に O(n²) で最適化不可",
+      "追加メモリが O(n log n) 必要"
+    ], "answer": 1, "explanation": "挿入ソートはほぼ整列済みでは比較回数が少なく O(n) に近い。小規模データでも実装の簡潔さから採用される。" },
+  { "id": 87, "category": "アルゴリズム", "difficulty": "応用", "question": "二分木を「左→ルート→右」の順に走査する方式はどれか。", "choices": ["前順 (preorder)", "中順 (inorder)", "後順 (postorder)", "幅優先"], "answer": 1, "explanation": "中順 (inorder)。二分探索木を中順走査するとキーが昇順に並ぶ特徴がある。" },
+
+  { "id": 88, "category": "ハードウェア", "difficulty": "基本", "question": "1GHz の CPU の1クロックの時間はどれか。", "choices": ["1ナノ秒", "10ナノ秒", "1マイクロ秒", "1ミリ秒"], "answer": 0, "explanation": "周期 = 1/1GHz = 1/10⁹秒 = 1ナノ秒。" },
+  { "id": 89, "category": "ハードウェア", "difficulty": "応用", "question": "CPUが1命令を複数の段階に分けて並行実行する技法はどれか。", "choices": ["キャッシュ", "パイプライン", "仮想記憶", "DMA"], "answer": 1, "explanation": "パイプラインはフェッチ・デコード・実行等を並行動作させスループットを上げる。分岐予測ミスでストールが起きる。" },
+  { "id": 90, "category": "ハードウェア", "difficulty": "基本", "question": "SRAM と DRAM の違いとして正しいものはどれか。", "choices": [
+      "SRAMはリフレッシュが必要",
+      "DRAMはキャッシュに使われる",
+      "SRAMはフリップフロップで保持しリフレッシュ不要、DRAMはコンデンサでリフレッシュ必要",
+      "両者に性能差はない"
+    ], "answer": 2, "explanation": "SRAM: フリップフロップで保持・高速・高価・小容量 (キャッシュ用)。DRAM: コンデンサで保持・リフレッシュ必要・安価・大容量 (主記憶用)。" },
+  { "id": 91, "category": "ハードウェア", "difficulty": "応用", "question": "RAID 1 の特徴として正しいものはどれか。", "choices": [
+      "ストライピングで高速化、冗長化なし",
+      "ミラーリングで同じデータを2台に書き、1台故障しても稼働可能",
+      "パリティで冗長化、最低3台",
+      "ストライピング+ミラーリング"
+    ], "answer": 1, "explanation": "RAID 1 はミラーリング。最低2台で、同一データを複製する。容量効率は50%。" },
+  { "id": 92, "category": "ハードウェア", "difficulty": "基本", "question": "SSD と HDD の比較として正しいものはどれか。", "choices": [
+      "SSDは機械駆動で衝撃に強い",
+      "HDDは書き換え回数に厳しい上限がある",
+      "SSDは高速・無音・衝撃に強いが書き換え回数に上限がある",
+      "HDDの方がランダムアクセスが速い"
+    ], "answer": 2, "explanation": "SSDはフラッシュメモリで高速・無音・耐衝撃だが、書き換え回数 (TBW) に上限あり。HDDは機械式で振動・衝撃に弱い。" },
+  { "id": 93, "category": "ハードウェア", "difficulty": "応用", "question": "DMA (Direct Memory Access) の目的として正しいものはどれか。", "choices": [
+      "CPUを介さずに周辺装置と主記憶の間でデータ転送を行う",
+      "CPUのクロック周波数を上げる",
+      "キャッシュのヒット率を上げる",
+      "仮想記憶の実装"
+    ], "answer": 0, "explanation": "DMAはCPUを介さず周辺装置と主記憶を直接転送し、CPU負荷を減らす。大量データ転送に有効。" },
+  { "id": 94, "category": "ハードウェア", "difficulty": "基本", "question": "割込処理の目的として最も適切なものはどれか。", "choices": [
+      "CPU使用率を一定に保つ",
+      "周辺装置からの非同期イベントに即応する",
+      "電力消費を減らす",
+      "セキュリティを強化する"
+    ], "answer": 1, "explanation": "割込は外部イベント (キー入力・タイマ・I/O完了等) を非同期にCPUへ通知する仕組み。ポーリングより効率的。" },
+  { "id": 95, "category": "ハードウェア", "difficulty": "応用", "question": "MIPS (Million Instructions Per Second) の意味として正しいものはどれか。", "choices": [
+      "1秒あたりの命令実行回数 (百万単位)",
+      "メモリ容量の単位",
+      "ハードディスクの回転数",
+      "ネットワークの速度単位"
+    ], "answer": 0, "explanation": "MIPS = Million Instructions Per Second。CPU性能指標の一つ。より最新ではFLOPS (浮動小数点演算数) も用いる。" },
+  { "id": 96, "category": "ハードウェア", "difficulty": "基本", "question": "USB と比較した Thunderbolt の特徴として正しいものはどれか。", "choices": [
+      "USBより低速",
+      "USBと物理コネクタが完全に異なる",
+      "USBより高速 (最大40Gbps超) で映像・電力供給も可能",
+      "音声専用"
+    ], "answer": 2, "explanation": "Thunderbolt 3/4 は USB-C 形状で最大40Gbps、PCIe/DisplayPort互換。1本で高速データ・映像・給電。" },
+  { "id": 97, "category": "ハードウェア", "difficulty": "応用", "question": "キャッシュのヒット率が80%、キャッシュアクセス5ns、主記憶アクセス50nsの場合、平均アクセス時間はどれか。", "choices": ["10ns", "14ns", "25ns", "45ns"], "answer": 1, "explanation": "0.8×5 + 0.2×(5+50) = 4 + 11 = 15ns。厳密には 0.8×5 + 0.2×50 = 14ns (ミス時は主記憶のみ計算する場合)。計算モデルによる。" },
+
+  { "id": 98, "category": "ソフトウェア", "difficulty": "基本", "question": "OSの基本機能として適切でないものはどれか。", "choices": [
+      "プロセス管理",
+      "メモリ管理",
+      "ファイルシステム管理",
+      "表計算の実行"
+    ], "answer": 3, "explanation": "表計算はアプリケーション (Excel等) の役割。OSはプロセス・メモリ・ファイル・デバイスの基盤管理を担う。" },
+  { "id": 99, "category": "ソフトウェア", "difficulty": "応用", "question": "プロセスの状態のうち、CPU実行待ちの状態はどれか。", "choices": ["実行中", "実行可能 (ready)", "待機 (wait)", "終了"], "answer": 1, "explanation": "実行可能 (ready): CPU空きを待っている / 実行中 (running): CPUを使用中 / 待機 (wait): I/O等を待っている。" },
+  { "id": 100, "category": "ソフトウェア", "difficulty": "基本", "question": "仮想記憶の目的として正しいものはどれか。", "choices": [
+      "物理メモリ容量を実体として増やす",
+      "物理メモリ以上の大きなアドレス空間をプロセスに提供する",
+      "CPU速度を上げる",
+      "ディスク容量を節約する"
+    ], "answer": 1, "explanation": "仮想記憶は物理メモリとディスクを組み合わせ、各プロセスに大きな連続アドレス空間を見せる。MMU + ページング実装が一般的。" },
+  { "id": 101, "category": "ソフトウェア", "difficulty": "応用", "question": "スラッシング (thrashing) が発生する状況として正しいものはどれか。", "choices": [
+      "キャッシュのヒット率が高い",
+      "ページフォールトが頻発し、ページ入替だけに時間を使う",
+      "CPUが完全にアイドル",
+      "トランザクションのロック競合"
+    ], "answer": 1, "explanation": "スラッシングは仮想記憶でページフォールトが過剰に起き、実処理が進まない状態。実メモリを増やすか、多重度を下げて対処。" },
+  { "id": 102, "category": "ソフトウェア", "difficulty": "基本", "question": "シェル (shell) の役割として正しいものはどれか。", "choices": [
+      "カーネル機能そのものを提供する",
+      "ユーザからのコマンドを解釈してOSに伝える",
+      "ハードウェアを直接制御する",
+      "画面描画を行う"
+    ], "answer": 1, "explanation": "シェル (bash/zsh等) はユーザとカーネルの橋渡し。コマンド解釈・スクリプト実行・環境管理を担う。" },
+  { "id": 103, "category": "ソフトウェア", "difficulty": "応用", "question": "セマフォ (semaphore) の用途として正しいものはどれか。", "choices": [
+      "プロセス間の排他制御・同期",
+      "メモリの圧縮",
+      "ファイル暗号化",
+      "ネットワークパケットの整列"
+    ], "answer": 0, "explanation": "セマフォは整数カウンタと待機/解放操作でプロセス間の排他制御・同期を実現する。ミューテックスはセマフォの特殊形 (0/1)。" },
+  { "id": 104, "category": "ソフトウェア", "difficulty": "基本", "question": "コンパイラとインタプリタの違いとして正しいものはどれか。", "choices": [
+      "コンパイラは1行ずつ逐次実行、インタプリタは一括変換",
+      "コンパイラは一括してオブジェクトコードに変換、インタプリタは逐次解釈実行",
+      "両者に差はない",
+      "インタプリタは実行ファイルを生成する"
+    ], "answer": 1, "explanation": "コンパイラ (C/Go等): ソース全体を一括して機械語変換。インタプリタ (Python/Ruby等): 1文ずつ解釈実行。JITは中間。" },
+  { "id": 105, "category": "ソフトウェア", "difficulty": "応用", "question": "プリエンプティブ方式のマルチタスクの特徴として正しいものはどれか。", "choices": [
+      "プロセスが自発的にCPUを解放する",
+      "OSが強制的にプロセスのCPU使用を中断・切替する",
+      "常に1プロセスのみ実行",
+      "リアルタイム処理は不可"
+    ], "answer": 1, "explanation": "プリエンプティブはOSがタイマ割込等で強制切替。公平性が確保される。ノンプリエンプティブ (協調的) はプロセスの自発的解放に依存。" },
+  { "id": 106, "category": "ソフトウェア", "difficulty": "基本", "question": "デバイスドライバの役割として正しいものはどれか。", "choices": [
+      "ユーザアプリから直接ハードを制御する",
+      "OSとハードウェアの橋渡しをし、ハードの差を隠蔽する",
+      "メモリを割り当てる",
+      "ファイル検索を高速化する"
+    ], "answer": 1, "explanation": "デバイスドライバはOSカーネルと特定デバイスの間の変換層。アプリは共通APIでデバイスを使える。" },
+  { "id": 107, "category": "ソフトウェア", "difficulty": "応用", "question": "ジャーナリングファイルシステムの特徴として正しいものはどれか。", "choices": [
+      "ファイルを圧縮保存する",
+      "更新操作のログを残し、障害後の整合性回復を高速化する",
+      "ファイル名の大文字小文字を区別しない",
+      "ネットワーク越しのアクセスに特化する"
+    ], "answer": 1, "explanation": "ext4/NTFS/APFS等のジャーナリングは更新ログを先に書き、クラッシュ後にログからロールバック/フォワードで整合性を保つ。" },
+
+  { "id": 108, "category": "データベース", "difficulty": "基本", "question": "SQLの SELECT 文で、特定条件に合う行だけ取得するのに使う句はどれか。", "choices": ["ORDER BY", "WHERE", "GROUP BY", "HAVING"], "answer": 1, "explanation": "WHERE: 行の抽出条件 / ORDER BY: 並び替え / GROUP BY: 集約 / HAVING: 集約後の条件。" },
+  { "id": 109, "category": "データベース", "difficulty": "応用", "question": "SQLで集約関数 (SUM, COUNT等) の結果に対する条件指定に使う句はどれか。", "choices": ["WHERE", "HAVING", "SELECT", "ORDER BY"], "answer": 1, "explanation": "WHEREは集約前の行フィルタ、HAVINGは集約結果への条件 (例: HAVING SUM(price) > 1000)。" },
+  { "id": 110, "category": "データベース", "difficulty": "基本", "question": "外部キー (Foreign Key) の役割として正しいものはどれか。", "choices": [
+      "テーブル内で一意性を保証する",
+      "他のテーブルの主キーを参照し、参照整合性を保つ",
+      "インデックスを高速化する",
+      "トランザクション順序を決める"
+    ], "answer": 1, "explanation": "外部キーは他表の主キーを参照する列。参照先が存在しない値は入れられない (参照整合性制約)。" },
+  { "id": 111, "category": "データベース", "difficulty": "応用", "question": "トランザクション分離レベル「READ COMMITTED」で起こりうる問題はどれか。", "choices": [
+      "ダーティリード",
+      "ファントムリード",
+      "ロストアップデート",
+      "どれも起きない"
+    ], "answer": 1, "explanation": "READ COMMITTEDはダーティリード防止。ただし反復不可読 (non-repeatable) やファントムは起きうる。SERIALIZABLEで全て防止。" },
+  { "id": 112, "category": "データベース", "difficulty": "基本", "question": "SQL で全テーブルのレコード件数を取得する関数はどれか。", "choices": ["SUM(*)", "COUNT(*)", "TOTAL(*)", "ALL(*)"], "answer": 1, "explanation": "COUNT(*) で全行数。COUNT(列) はNULL除外で列の非NULL数を返す。" },
+  { "id": 113, "category": "データベース", "difficulty": "応用", "question": "INNER JOIN と LEFT OUTER JOIN の違いとして正しいものはどれか。", "choices": [
+      "INNER JOIN は両表に一致する行のみ、LEFT OUTER JOIN は左表の全行 + マッチ",
+      "INNER JOIN は左表の全行を返す",
+      "両者に差はない",
+      "LEFT OUTER JOIN は右表の全行を返す"
+    ], "answer": 0, "explanation": "INNER: 両側マッチ行のみ / LEFT OUTER: 左全行+マッチ右 (無ければNULL) / RIGHT: 右全行 / FULL OUTER: 両表全行。" },
+  { "id": 114, "category": "データベース", "difficulty": "基本", "question": "第3正規形 (3NF) を満たすために必要なのはどれか。", "choices": [
+      "繰り返しを排除",
+      "部分関数従属を排除",
+      "推移関数従属を排除",
+      "ボイス・コッド正規形を満たす"
+    ], "answer": 2, "explanation": "3NF = 2NF + 推移関数従属の排除。(主キー以外の列同士の従属を解消する)。BCNFは3NFより厳しい。" },
+  { "id": 115, "category": "データベース", "difficulty": "応用", "question": "ロールバック (ROLLBACK) の動作として正しいものはどれか。", "choices": [
+      "トランザクション開始からの全変更を取り消す",
+      "変更を永続化する",
+      "インデックスを再構築する",
+      "バックアップから復元する"
+    ], "answer": 0, "explanation": "ROLLBACKはトランザクション内の全更新を取消 (原子性の保証)。COMMITで確定して永続化する。" },
+  { "id": 116, "category": "データベース", "difficulty": "基本", "question": "NoSQLデータベースの特徴として正しいものはどれか。", "choices": [
+      "SQLのみを使う",
+      "厳密なスキーマを強制する",
+      "スキーマレス/柔軟なデータモデルで水平スケールしやすい",
+      "必ずACIDを満たす"
+    ], "answer": 2, "explanation": "NoSQL (MongoDB, Cassandra, Redis等) はKV/ドキュメント/カラム指向等の柔軟モデル。CAP定理のPを優先してBASE特性が多い。" },
+  { "id": 117, "category": "データベース", "difficulty": "応用", "question": "SQLの GROUP BY と関連する集約関数として適切でないものはどれか。", "choices": ["SUM", "AVG", "SUBSTR", "MAX"], "answer": 2, "explanation": "SUBSTR は文字列関数 (集約ではない)。SUM/AVG/MAX/MIN/COUNT が主な集約関数。" },
+
+  { "id": 118, "category": "ネットワーク", "difficulty": "基本", "question": "プライベートIPアドレスの範囲として正しいものはどれか。", "choices": [
+      "192.168.0.0 – 192.168.255.255",
+      "1.0.0.0 – 10.255.255.255",
+      "200.0.0.0 – 200.255.255.255",
+      "169.254.0.0 – 169.254.255.255"
+    ], "answer": 0, "explanation": "プライベートIP (RFC1918): 10/8, 172.16-31/12, 192.168/16。169.254/16はリンクローカル (APIPA)。" },
+  { "id": 119, "category": "ネットワーク", "difficulty": "応用", "question": "CIDR表記 /24 のサブネットマスクはどれか。", "choices": ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255"], "answer": 2, "explanation": "/24 = 上位24ビットが1 = 255.255.255.0。使えるホスト数 = 2⁸−2 = 254。" },
+  { "id": 120, "category": "ネットワーク", "difficulty": "基本", "question": "HTTP のデフォルトポート番号はどれか。", "choices": ["21", "22", "80", "443"], "answer": 2, "explanation": "HTTP=80, HTTPS=443, FTP=21, SSH=22, SMTP=25, DNS=53, POP3=110, IMAP=143。" },
+  { "id": 121, "category": "ネットワーク", "difficulty": "応用", "question": "NAT (Network Address Translation) の主な目的はどれか。", "choices": [
+      "通信を暗号化する",
+      "プライベートIPとグローバルIPを変換し、IPv4アドレスを節約する",
+      "パケットを圧縮する",
+      "DNS名前解決を行う"
+    ], "answer": 1, "explanation": "NATは内部プライベートIPを外部グローバルIPへ変換 (逆も)。IPv4枯渇対策と外部からの直接アクセス遮断を兼ねる。" },
+  { "id": 122, "category": "ネットワーク", "difficulty": "基本", "question": "ルータの役割として正しいものはどれか。", "choices": [
+      "同一セグメント内のフレーム中継",
+      "異なるネットワーク間の経路選択とパケット転送",
+      "物理層の信号増幅",
+      "アプリケーション層のデータ変換"
+    ], "answer": 1, "explanation": "ルータは第3層 (ネットワーク層) でIPパケットを異なるネットワーク間で転送。スイッチは第2層、リピータは第1層。" },
+  { "id": 123, "category": "ネットワーク", "difficulty": "応用", "question": "ARP の役割として正しいものはどれか。", "choices": [
+      "ドメイン名からIPを引く",
+      "IPアドレスから MACアドレスを引く",
+      "パケットを暗号化する",
+      "ルーティング情報を交換する"
+    ], "answer": 1, "explanation": "ARP (Address Resolution Protocol) は同一ネットワーク内のIP→MAC解決。逆はRARP。IPv6ではNDPが代替。" },
+  { "id": 124, "category": "ネットワーク", "difficulty": "基本", "question": "DHCP の役割として正しいものはどれか。", "choices": [
+      "IPアドレス・サブネットマスク・DNS等をクライアントに自動配布",
+      "ルーティングテーブルを交換",
+      "DNSキャッシュを更新",
+      "通信を暗号化"
+    ], "answer": 0, "explanation": "DHCP (Dynamic Host Configuration Protocol) はネットワーク接続時のIP等の自動配布。手動設定不要にする。" },
+  { "id": 125, "category": "ネットワーク", "difficulty": "応用", "question": "TCP の輻輳制御アルゴリズムとして知られるものはどれか。", "choices": ["ハミング符号", "スロースタート", "RSA", "AES"], "answer": 1, "explanation": "TCPの輻輳制御: スロースタート → 輻輳回避 → 高速再送 → 高速回復。輻輳窓を動的調整しネットワーク負荷を抑える。" },
+  { "id": 126, "category": "ネットワーク", "difficulty": "基本", "question": "Wi-Fi 6 (IEEE 802.11ax) の特徴として正しいものはどれか。", "choices": [
+      "2.4GHz帯のみ対応",
+      "OFDMA で複数端末を同時高効率通信",
+      "セキュリティ機能なし",
+      "最大速度は 54Mbps"
+    ], "answer": 1, "explanation": "Wi-Fi 6: OFDMA, MU-MIMO (上下), 1024QAM, WPA3対応。混雑環境で高効率。理論最大 9.6Gbps 超。" },
+  { "id": 127, "category": "ネットワーク", "difficulty": "応用", "question": "VPN の目的として最も適切なものはどれか。", "choices": [
+      "ネットワーク速度を上げる",
+      "インターネット越しに安全なプライベート通信路を構築する",
+      "アドレスを割り当てる",
+      "IPv6に自動対応"
+    ], "answer": 1, "explanation": "VPNはインターネット上で暗号化トンネルを作り、プライベートネットワーク相当の通信を実現。IPsec/SSL-VPN等。" },
+
+  { "id": 128, "category": "セキュリティ", "difficulty": "基本", "question": "情報セキュリティのCIAの3要素に含まれないものはどれか。", "choices": ["機密性", "完全性", "可用性", "匿名性"], "answer": 3, "explanation": "CIA = Confidentiality (機密性)・Integrity (完全性)・Availability (可用性)。匿名性は含まれない (プライバシーの概念)。" },
+  { "id": 129, "category": "セキュリティ", "difficulty": "応用", "question": "デジタル署名で使う鍵として正しいものはどれか。", "choices": [
+      "署名時: 送信者の秘密鍵 / 検証時: 送信者の公開鍵",
+      "署名時: 受信者の公開鍵 / 検証時: 受信者の秘密鍵",
+      "署名時: 共通鍵 / 検証時: 共通鍵",
+      "署名時: 送信者の公開鍵 / 検証時: 送信者の秘密鍵"
+    ], "answer": 0, "explanation": "署名は送信者の秘密鍵で (本人しか作れない)、検証は送信者の公開鍵で (誰でも検証可能)。公開鍵暗号の役割の逆転。" },
+  { "id": 130, "category": "セキュリティ", "difficulty": "基本", "question": "ソーシャルエンジニアリング攻撃に該当するものはどれか。", "choices": [
+      "SQLインジェクション",
+      "電話で管理者を装いパスワードを聞き出す",
+      "ゼロデイ脆弱性の悪用",
+      "DDoS攻撃"
+    ], "answer": 1, "explanation": "ソーシャルエンジニアリングは人間の心理の隙を突く攻撃。なりすまし、トラッシング、肩越しの盗み見等。" },
+  { "id": 131, "category": "セキュリティ", "difficulty": "応用", "question": "WAF (Web Application Firewall) の主な役割はどれか。", "choices": [
+      "ネットワーク層のパケットフィルタ",
+      "Webアプリケーション層の攻撃 (SQLi/XSS等) を検知・遮断",
+      "DNSキャッシュ",
+      "電子メールのスパムフィルタ"
+    ], "answer": 1, "explanation": "WAFはHTTPトラフィックを解析してWebアプリ特有の攻撃を検知。通常のFW/IDSが対応しきれないL7攻撃を補う。" },
+  { "id": 132, "category": "セキュリティ", "difficulty": "基本", "question": "AES は何の略か。", "choices": [
+      "Advanced Encryption Standard",
+      "Asynchronous Exchange System",
+      "Automatic Email Security",
+      "Access Entry Service"
+    ], "answer": 0, "explanation": "AES = Advanced Encryption Standard。米国NIST標準の共通鍵暗号 (128/192/256ビット鍵)。DESの後継。" },
+  { "id": 133, "category": "セキュリティ", "difficulty": "応用", "question": "パスワードの保存方法として最も安全なものはどれか。", "choices": [
+      "平文で保存",
+      "単純なMD5ハッシュで保存",
+      "ソルト付きで強力なハッシュ (bcrypt/Argon2等) で保存",
+      "Base64エンコードして保存"
+    ], "answer": 2, "explanation": "ソルト (ユーザ毎のランダム値) 付き + 遅いハッシュ関数 (bcrypt/scrypt/Argon2) が現在のベストプラクティス。MD5/SHA-1は非推奨。" },
+  { "id": 134, "category": "セキュリティ", "difficulty": "基本", "question": "ゼロデイ攻撃の説明として正しいものはどれか。", "choices": [
+      "開発から0日の新しいアプリへの攻撃",
+      "脆弱性が公表されパッチが出る前に行われる攻撃",
+      "ゼロ時刻に自動実行される攻撃",
+      "被害ゼロの模擬攻撃"
+    ], "answer": 1, "explanation": "ゼロデイはパッチ未適用の脆弱性を悪用する攻撃。発見から修正までの「0日」の間に起こる。" },
+  { "id": 135, "category": "セキュリティ", "difficulty": "応用", "question": "DDoS攻撃の防御策として最も有効なものはどれか。", "choices": [
+      "入力値のエスケープ",
+      "プレースホルダの使用",
+      "CDN/帯域の確保・レート制限・大規模アンチDDoSサービス",
+      "パスワードを長くする"
+    ], "answer": 2, "explanation": "DDoSは分散発信元から大量トラフィックを送る攻撃。単一防御は無力で、Cloudflare/AWS Shield等の大規模防御+レート制限が基本。" },
+  { "id": 136, "category": "セキュリティ", "difficulty": "基本", "question": "マルウェア「ランサムウェア」の特徴として正しいものはどれか。", "choices": [
+      "広告を表示する",
+      "ファイルを暗号化して身代金を要求する",
+      "キー入力を記録する",
+      "画面を覗き見る"
+    ], "answer": 1, "explanation": "ランサムウェアはファイルを暗号化し復号と引き換えに身代金 (多くは暗号通貨) を要求。バックアップと多層防御が重要。" },
+  { "id": 137, "category": "セキュリティ", "difficulty": "応用", "question": "OAuth 2.0 の主な目的として正しいものはどれか。", "choices": [
+      "暗号化通信路の確立",
+      "リソースアクセスの認可を第三者アプリに委譲する",
+      "ユーザ認証のみ行う",
+      "パスワード暗号化アルゴリズム"
+    ], "answer": 1, "explanation": "OAuth 2.0は認可フレームワーク (認証ではない)。ユーザがパスワードを渡さずに、第三者アプリにスコープ限定のアクセス権を与える。" },
+
+  { "id": 138, "category": "システム開発", "difficulty": "基本", "question": "アジャイル開発宣言の価値観として正しいものはどれか。", "choices": [
+      "契約交渉より顧客との協調",
+      "個人よりプロセスとツール",
+      "包括的なドキュメントより動くソフトウェア、ただしドキュメントも同等重視",
+      "計画に従うこと優先"
+    ], "answer": 0, "explanation": "アジャイル宣言: 対話 > プロセス / 動くソフトウェア > 文書 / 顧客協調 > 契約交渉 / 変化対応 > 計画追従。左は右より価値がある。" },
+  { "id": 139, "category": "システム開発", "difficulty": "応用", "question": "UML のシーケンス図が主に表すものはどれか。", "choices": [
+      "クラスの静的構造",
+      "オブジェクト間の時系列の相互作用",
+      "状態遷移",
+      "ユースケースと関係者"
+    ], "answer": 1, "explanation": "シーケンス図はオブジェクト (ライフライン) 間のメッセージ送受信を時系列で表す。クラス図は静的構造、状態図は状態遷移。" },
+  { "id": 140, "category": "システム開発", "difficulty": "基本", "question": "結合テスト (Integration Test) の目的として正しいものはどれか。", "choices": [
+      "個別モジュールの正しさを検証",
+      "モジュール間のインタフェースを検証",
+      "システム全体の性能を測定",
+      "ユーザ受入条件を確認"
+    ], "answer": 1, "explanation": "結合テストはモジュール間のI/F検証。単体→結合→システム→受入の順でスコープが広がる。" },
+  { "id": 141, "category": "システム開発", "difficulty": "応用", "question": "TDD (Test-Driven Development) の基本サイクルはどれか。", "choices": [
+      "設計 → 実装 → テスト",
+      "レッド (失敗テスト) → グリーン (実装) → リファクタ",
+      "テスト → ドキュメント → 実装",
+      "リリース → テスト → 修正"
+    ], "answer": 1, "explanation": "TDDは「Red-Green-Refactor」サイクル: 先に失敗テストを書き、最小実装でパスさせ、リファクタで整える。" },
+  { "id": 142, "category": "システム開発", "difficulty": "基本", "question": "CI (Continuous Integration) の主な目的として正しいものはどれか。", "choices": [
+      "本番環境への自動デプロイ",
+      "コード変更を頻繁に統合し、自動テストで早期にバグを検出する",
+      "手動テストを強化する",
+      "リリース頻度を減らす"
+    ], "answer": 1, "explanation": "CIは頻繁な統合+自動ビルド/テストで統合障害を早期発見。CDは本番デプロイまでを自動化。" },
+  { "id": 143, "category": "システム開発", "difficulty": "応用", "question": "凝集度 (cohesion) と結合度 (coupling) の望ましい設計はどれか。", "choices": [
+      "高凝集・高結合",
+      "低凝集・低結合",
+      "高凝集・低結合",
+      "低凝集・高結合"
+    ], "answer": 2, "explanation": "高凝集 (モジュール内の責務が集中) + 低結合 (モジュール間の依存を最小化) が保守性の高い設計。" },
+  { "id": 144, "category": "システム開発", "difficulty": "基本", "question": "プロトタイピング開発モデルの特徴として正しいものはどれか。", "choices": [
+      "設計書を厳密に作成してから実装",
+      "早期に試作品を作成しユーザ確認・修正を繰り返す",
+      "ドキュメントのみで進める",
+      "単体テスト省略"
+    ], "answer": 1, "explanation": "プロトタイピングは早期に動く試作でユーザ確認。要件が曖昧な時に有効。進化型/使い捨て型がある。" },
+  { "id": 145, "category": "システム開発", "difficulty": "応用", "question": "DevOps の中核概念はどれか。", "choices": [
+      "開発と運用を分離する",
+      "開発と運用の協業・自動化・短サイクルでの価値提供",
+      "全て手動対応にする",
+      "テストを後回しにする"
+    ], "answer": 1, "explanation": "DevOpsは開発 (Dev) と運用 (Ops) の壁を取り払い、CI/CD・IaC・モニタリング等で継続的価値提供を目指す文化。" },
+  { "id": 146, "category": "システム開発", "difficulty": "基本", "question": "ソースコードバージョン管理の分散型システムの代表例はどれか。", "choices": ["CVS", "SVN", "Git", "VSS"], "answer": 2, "explanation": "Git は分散型 (各開発者がフルリポジトリを持つ)。CVS/SVN/VSSは集中型。現在はGitがデファクト。" },
+  { "id": 147, "category": "システム開発", "difficulty": "応用", "question": "マイクロサービスアーキテクチャの利点として正しいものはどれか。", "choices": [
+      "単一プロセスで全機能を提供し開発が単純",
+      "サービスごとに独立デプロイ・独立スケール・技術選択可能",
+      "必ずモノリスより高速",
+      "監視や分散トランザクションが不要になる"
+    ], "answer": 1, "explanation": "マイクロサービスはサービス独立性が利点。半面、監視・デプロイ・分散トランザクション等の複雑性は増える。" },
+
+  { "id": 148, "category": "マネジメント", "difficulty": "基本", "question": "ガントチャートが主に示すものはどれか。", "choices": [
+      "予算と実コストの差",
+      "作業と期間を横棒で視覚化するスケジュール表",
+      "リスクの発生確率",
+      "組織の階層構造"
+    ], "answer": 1, "explanation": "ガントチャートは縦軸タスク・横軸時間で予定と進捗を一望できる。PERT/CPMと併用されることが多い。" },
+  { "id": 149, "category": "マネジメント", "difficulty": "応用", "question": "PERT図で各作業の最早開始時刻と最遅開始時刻の差が0の経路を何というか。", "choices": ["サブパス", "クリティカルパス", "バックボーン", "ルートパス"], "answer": 1, "explanation": "クリティカルパス: 余裕時間=0 の経路。全体工期を決める。遅延即プロジェクト遅延になるため重点管理対象。" },
+  { "id": 150, "category": "マネジメント", "difficulty": "基本", "question": "ITIL のプロセス「問題管理」の目的として正しいものはどれか。", "choices": [
+      "インシデントを迅速復旧する",
+      "インシデントの根本原因を特定・除去し再発防止",
+      "変更を承認する",
+      "SLA を定義する"
+    ], "answer": 1, "explanation": "問題管理は根本原因 (root cause) の特定・恒久対策。インシデント管理 (迅速復旧) と役割分担する。" },
+  { "id": 151, "category": "マネジメント", "difficulty": "応用", "question": "EVM で CPI (Cost Performance Index) = EV / AC の意味として正しいものはどれか。", "choices": [
+      "1 未満ならコスト超過",
+      "1 を超えるとコスト超過",
+      "常に 1 になる",
+      "スケジュール遅延を示す"
+    ], "answer": 0, "explanation": "CPI < 1: コスト超過 / CPI = 1: 計画通り / CPI > 1: コスト節約。スケジュールはSPI = EV/PV。" },
+  { "id": 152, "category": "マネジメント", "difficulty": "基本", "question": "リスクマネジメントの基本的な4つの対応戦略に含まれないものはどれか。", "choices": ["回避", "軽減", "共有 (転嫁)", "増加"], "answer": 3, "explanation": "リスク対応戦略: 回避・軽減・共有 (転嫁・保険等)・受容。「増加」は対応戦略ではない。" },
+  { "id": 153, "category": "マネジメント", "difficulty": "応用", "question": "SLA (Service Level Agreement) に記載される内容として適切でないものはどれか。", "choices": [
+      "サービス稼働率の目標値",
+      "応答時間・復旧時間目標",
+      "違反時のペナルティ",
+      "詳細な実装技術"
+    ], "answer": 3, "explanation": "SLAはサービス提供レベルの合意。稼働率・RTO/RPO・ペナルティ等。詳細実装はベンダーの裁量。" },
+  { "id": 154, "category": "マネジメント", "difficulty": "基本", "question": "変更管理 (Change Management) の目的として正しいものはどれか。", "choices": [
+      "全ての変更を自動承認",
+      "変更に伴うリスクを評価し、統制された手順で実施する",
+      "変更を禁止する",
+      "開発速度を最大化する"
+    ], "answer": 1, "explanation": "変更管理はリスク評価・影響分析・承認・実施・レビューを通じてサービスを守る。CAB (変更諮問委員会) が関与することも。" },
+  { "id": 155, "category": "マネジメント", "difficulty": "応用", "question": "システム監査の報告書に記載すべきものとして正しいものはどれか。", "choices": [
+      "監査人の個人的な感想",
+      "監査対象・手続・発見事項・結論・改善提案",
+      "被監査部門への非難",
+      "機密パスワード"
+    ], "answer": 1, "explanation": "監査報告書は客観的事実と証拠に基づき、監査対象・手続・発見事項・結論・改善提案を記載。個人感情は含めない。" },
+  { "id": 156, "category": "マネジメント", "difficulty": "基本", "question": "BCP (Business Continuity Plan) の目的として正しいものはどれか。", "choices": [
+      "新規事業立ち上げ計画",
+      "災害や障害時でも事業を継続・早期復旧するための計画",
+      "日々の作業手順",
+      "採用計画"
+    ], "answer": 1, "explanation": "BCPは災害・サイバー攻撃・パンデミック等の非常事態で中核事業を継続する計画。RTO/RPO/代替拠点等を含む。" },
+  { "id": 157, "category": "マネジメント", "difficulty": "応用", "question": "プロジェクトマネジメントの三大制約 (Triple Constraint) に含まれないものはどれか。", "choices": ["スコープ", "コスト", "時間 (スケジュール)", "顧客満足度"], "answer": 3, "explanation": "三大制約: スコープ・コスト・時間 (Quality を4つ目に加える説も)。顧客満足は結果指標で、制約そのものではない。" },
+
+  { "id": 158, "category": "ストラテジ", "difficulty": "基本", "question": "マーケティング4Pに含まれないものはどれか。", "choices": ["Product", "Price", "Place", "People"], "answer": 3, "explanation": "4P: Product (製品)・Price (価格)・Place (流通)・Promotion (販促)。「People」はサービスマーケティングの7Pに含まれる拡張要素。" },
+  { "id": 159, "category": "ストラテジ", "difficulty": "応用", "question": "バリューチェーン分析で「主要活動」に該当するのはどれか。", "choices": ["人事管理", "技術開発", "製造・出荷・販売・マーケティング・サービス", "全般管理"], "answer": 2, "explanation": "ポーターのバリューチェーン: 主要活動 (購買・製造・出荷・マーケ・サービス) + 支援活動 (調達・技術開発・人事・全般管理)。" },
+  { "id": 160, "category": "ストラテジ", "difficulty": "基本", "question": "AIDMAモデルで最初の段階はどれか。", "choices": ["Interest", "Attention (注意)", "Desire", "Memory"], "answer": 1, "explanation": "AIDMA: Attention → Interest → Desire → Memory → Action。購買行動プロセスの古典モデル。AIDAやAISASも派生。" },
+  { "id": 161, "category": "ストラテジ", "difficulty": "応用", "question": "NPV (Net Present Value) が正の投資案件はどう判断すべきか。", "choices": [
+      "却下",
+      "採用に値する (現在価値ベースで利益)",
+      "再評価不要",
+      "即リスク対策"
+    ], "answer": 1, "explanation": "NPV > 0: 投資後の現在価値が投資額を上回る = 採用に値する。NPV < 0 なら損失。割引率 (WACC等) 選定が重要。" },
+  { "id": 162, "category": "ストラテジ", "difficulty": "基本", "question": "損益計算書 (P/L) で示されない項目はどれか。", "choices": ["売上高", "売上原価", "純利益", "資産合計"], "answer": 3, "explanation": "P/Lは一定期間の収益・費用・利益。資産合計は貸借対照表 (B/S) で一時点の資産状況を示す。" },
+  { "id": 163, "category": "ストラテジ", "difficulty": "応用", "question": "変動費率 60%・固定費 4000万円 の損益分岐点売上高はいくらか。", "choices": ["6,000万円", "8,000万円", "10,000万円", "12,000万円"], "answer": 2, "explanation": "損益分岐点 = 固定費 ÷ (1−変動費率) = 4000 ÷ 0.4 = 10,000万円。" },
+  { "id": 164, "category": "ストラテジ", "difficulty": "基本", "question": "ITガバナンスの目的として最も適切なものはどれか。", "choices": [
+      "IT投資の意思決定と統制を通じて企業価値の最大化を図る",
+      "ハードウェア調達を一元化する",
+      "ネットワーク監視を自動化する",
+      "全社員のITスキルを評価する"
+    ], "answer": 0, "explanation": "ITガバナンスは経営戦略に沿うIT活用と統制。COBITが代表的フレームワーク。経営者の責任で推進する。" },
+  { "id": 165, "category": "ストラテジ", "difficulty": "応用", "question": "ニッチ戦略の特徴として正しいものはどれか。", "choices": [
+      "市場全体に幅広く商品展開",
+      "特定の狭い市場に資源を集中し専門性で勝つ",
+      "低価格で大量販売",
+      "多角化で分散投資"
+    ], "answer": 1, "explanation": "ニッチ (隙間) 戦略は、大手が狙わない市場や顧客セグメントに集中。専門性・顧客密着で差別化する。" },
+  { "id": 166, "category": "ストラテジ", "difficulty": "基本", "question": "BPR (Business Process Re-engineering) の目的として正しいものはどれか。", "choices": [
+      "既存プロセスの小改善",
+      "業務プロセスを抜本的に再設計して劇的改善",
+      "組織を縮小する",
+      "ITシステムを廃止する"
+    ], "answer": 1, "explanation": "BPRは既存プロセスを白紙から見直し、劇的な業績改善 (コスト・品質・スピード) を目指す。1990年代のハマーらの提唱。" },
+  { "id": 167, "category": "ストラテジ", "difficulty": "応用", "question": "CRM (Customer Relationship Management) の主目的はどれか。", "choices": [
+      "社内コミュニケーションの効率化",
+      "顧客情報を一元管理し、顧客との長期関係から LTV を最大化",
+      "製品原価を下げる",
+      "広告投下量を増やす"
+    ], "answer": 1, "explanation": "CRMは顧客接点・履歴を集約し、個別最適化した対応で顧客ロイヤルティとLTV (顧客生涯価値) を向上させる考え方・システム。" },
+
+  { "id": 168, "category": "法務", "difficulty": "基本", "question": "特許権の存続期間として正しいものはどれか。", "choices": [
+      "出願日から10年",
+      "出願日から20年",
+      "登録日から20年",
+      "永久"
+    ], "answer": 1, "explanation": "特許権は出願日から20年 (一部医薬等で延長あり)。実用新案は10年、意匠は25年、商標は10年 (更新可)。" },
+  { "id": 169, "category": "法務", "difficulty": "応用", "question": "GDPR で言う「データ主体 (Data Subject)」とは誰か。", "choices": [
+      "データを処理する事業者",
+      "個人データで識別される本人",
+      "監督機関",
+      "クラウド事業者"
+    ], "answer": 1, "explanation": "GDPRのData Subjectは個人データで識別される本人。アクセス権・訂正権・削除権 (忘れられる権利) 等を持つ。" },
+  { "id": 170, "category": "法務", "difficulty": "基本", "question": "ソフトウェアの著作権侵害に該当するものはどれか。", "choices": [
+      "合法購入したソフトを自分1人で使う",
+      "ライセンス許諾範囲を超えて複製・配布する",
+      "バグ報告を開発元にする",
+      "レビュー記事を書く"
+    ], "answer": 1, "explanation": "ライセンス違反の複製・配布は著作権侵害 (複製権・公衆送信権侵害)。レビューや私的使用の範囲内コピーは適法。" },
+  { "id": 171, "category": "法務", "difficulty": "応用", "question": "労働者派遣事業で禁止されている業務はどれか。", "choices": [
+      "ソフトウェア開発",
+      "翻訳",
+      "港湾運送・建設・警備等",
+      "事務サポート"
+    ], "answer": 2, "explanation": "労働者派遣法で港湾運送・建設・警備・医療の一部は派遣禁止業務。法規制で労働者保護を図る領域。" },
+  { "id": 172, "category": "法務", "difficulty": "基本", "question": "個人情報の第三者提供について、本人の同意なしで提供できる例外に該当しないものはどれか。", "choices": [
+      "法令に基づく場合",
+      "人の生命等を守るため必要で本人同意取得が困難な場合",
+      "営利目的のマーケティング",
+      "公衆衛生向上のため特に必要"
+    ], "answer": 2, "explanation": "営利目的の第三者提供は原則本人同意必須。法令・緊急・公衆衛生・学術・児童保護等が例外。" },
+  { "id": 173, "category": "法務", "difficulty": "応用", "question": "電子帳簿保存法の電子取引データ保存要件に該当しないものはどれか。", "choices": [
+      "改ざん防止措置 (タイムスタンプ等)",
+      "検索要件 (日付・金額・取引先)",
+      "紙に印刷して保存",
+      "見読可能性の確保"
+    ], "answer": 2, "explanation": "2024年施行の電子取引データは電子保存が原則で、紙保存は不可 (やむを得ない事情のみ例外)。改ざん防止・検索性・見読性が必要。" },
+  { "id": 174, "category": "法務", "difficulty": "基本", "question": "オープンソースライセンスで「コピーレフト」を代表するものはどれか。", "choices": ["MIT", "BSD", "GPL", "Apache"], "answer": 2, "explanation": "GPL (GNU General Public License) は派生物にも同じGPLでの公開を要求するコピーレフト型。MIT/BSD/Apacheは寛容型 (非コピーレフト)。" },
+  { "id": 175, "category": "法務", "difficulty": "応用", "question": "製造物責任 (PL) 法でソフトウェア単体は原則どう扱われるか。", "choices": [
+      "常に製造物として対象",
+      "原則「製造物」に該当せず対象外 (組み込まれた機器は対象)",
+      "ソフトウェアのみ厳格責任",
+      "著作権法で代替"
+    ], "answer": 1, "explanation": "PL法の「製造物」は動産 (有体物) を指し、ソフト単体は原則対象外。ただし組み込まれた製品 (家電等) の欠陥は対象。" },
+  { "id": 176, "category": "法務", "difficulty": "基本", "question": "不正競争防止法で保護される「営業秘密」の3要件はどれか。", "choices": [
+      "新規性・進歩性・独占性",
+      "秘密管理性・有用性・非公知性",
+      "著作性・独創性・公開性",
+      "希少性・経済性・持続性"
+    ], "answer": 1, "explanation": "営業秘密は ①秘密管理性 ②有用性 ③非公知性 の3要件を満たす情報。満たせば不正取得・使用・開示が禁止される。" },
+  { "id": 177, "category": "法務", "difficulty": "応用", "question": "準委任契約における善管注意義務違反の例として正しいものはどれか。", "choices": [
+      "期待された業務水準に満たない杜撰な作業で発注者に損害を与える",
+      "完成物を納期通り納品",
+      "追加作業を行う",
+      "報酬を請求する"
+    ], "answer": 0, "explanation": "準委任契約は善管注意義務 (善良な管理者の注意) を負う。プロとしての水準を満たさない杜撰な作業は義務違反となりうる。" }
 ]
