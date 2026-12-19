@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="基本情報技術者試験(FE)の対策学習サイト。分野別の対策問題とタイマー付き模擬試験で合格を目指す。CBT方式対応。">
+<title>基本情報技術者試験 対策サイト (FE Exam Prep)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="brand" data-nav="home">
+      <span class="brand-mark">FE</span>
+      <span class="brand-text">基本情報 対策</span>
+    </a>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <a href="#home" data-nav="home" class="nav-link active">ホーム</a>
+      <a href="#quiz" data-nav="quiz" class="nav-link">対策問題</a>
+      <a href="#mock" data-nav="mock" class="nav-link">模擬試験</a>
+      <a href="#category" data-nav="category" class="nav-link">分野別</a>
+      <a href="#notes" data-nav="notes" class="nav-link">学習ノート</a>
+      <a href="#stats" data-nav="stats" class="nav-link">成績</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-label="テーマ切替">
+      <span class="theme-icon">◐</span>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ========== ホーム ========== -->
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div class="hero-badge">FUNDAMENTAL INFORMATION TECHNOLOGY ENGINEER EXAMINATION</div>
+    <h1 class="hero-title">基本情報技術者試験<br><span class="accent">合格へのロードマップ</span></h1>
+    <p class="hero-lead">
+      ITエンジニアの登竜門「基本情報技術者試験 (FE)」の対策学習サイトです。
+      CBT方式に対応し、<strong>すでに理解している分野は「習得済み」としてチェック</strong>して、
+      <strong>要対策の分野だけを集中演習</strong> できる構成です。
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-nav="quiz">対策問題を始める →</button>
+      <button class="btn btn-ghost" data-nav="mock">模擬試験に挑戦</button>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <article class="info-card">
+      <div class="info-num">対策問題</div>
+      <h3>分野別の演習</h3>
+      <p>1問ずつ解答・即時解説。習得済み分野を除外して、要対策分野だけを重点的に回せます。</p>
+    </article>
+    <article class="info-card">
+      <div class="info-num">模擬試験</div>
+      <h3>タイマー付き一括採点</h3>
+      <p>本番同様に時間を区切って一気に解き、終了後に分野別の正答率と受験履歴で振り返りができます。</p>
+    </article>
+    <article class="info-card">
+      <div class="info-num">合格</div>
+      <h3>基準 (CBT方式)</h3>
+      <p>科目A・科目Bともに 1000点満点中600点以上。CBT方式で通年受験・平均2〜3週間で結果通知。</p>
+    </article>
+  </div>
+
+  <div class="plan-section">
+    <h2 class="section-title">このサイトの使い方</h2>
+    <p class="plan-lead">
+      既に理解している分野は
+      <span class="legend-chip legend-mastered">オレンジ枠</span>
+      としてスキップ扱いにできます。学習時間を<strong>要対策分野</strong>に集中させましょう。
+      習得状態はブラウザ内 (localStorage) に保存され、サーバには送信されません。
+    </p>
+    <ol class="plan-list">
+      <li><strong>1. 習得状態を設定:</strong> 「分野別」で既に理解している分野にチェックを入れる。</li>
+      <li><strong>2. 要点を押さえる:</strong> 「学習ノート」で忘れがちな公式・用語を思い出す。</li>
+      <li><strong>3. 対策問題を解く:</strong> 「対策問題」で要対策分野をローテーション。</li>
+      <li><strong>4. 模擬試験で仕上げ:</strong> タイマー付きの「模擬試験」で時間配分を体に覚えさせる。</li>
+      <li><strong>5. 弱点補強:</strong> 「成績」で正答率が低い分野を把握し、重点復習。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== 対策問題 ========== -->
+<section id="view-quiz" class="view">
+  <div class="view-header">
+    <h2>対策問題</h2>
+    <p class="view-sub">1問ずつ解答して即座に解説を確認。要対策分野にフォーカスして効率的に演習できます。</p>
+  </div>
+
+  <div class="quiz-controls">
+    <label class="filter-label">
+      出題分野:
+      <select id="quizCategory"></select>
+    </label>
+    <label class="filter-label">
+      難易度:
+      <select id="quizDifficulty">
+        <option value="all">すべて</option>
+        <option value="基本">基本</option>
+        <option value="応用">応用</option>
+      </select>
+    </label>
+    <label class="filter-toggle">
+      <input type="checkbox" id="skipMasteredToggle" checked>
+      <span>習得済み分野を除外</span>
+    </label>
+    <button id="startQuizBtn" class="btn btn-primary">出題開始</button>
+  </div>
+
+  <div id="quizArea" class="quiz-area" hidden>
+    <div class="quiz-meta">
+      <span id="quizProgress" class="chip"></span>
+      <span id="quizCategoryTag" class="chip chip-accent"></span>
+      <span id="quizDifficultyTag" class="chip"></span>
+    </div>
+    <h3 id="quizQuestion" class="quiz-question"></h3>
+    <ul id="quizChoices" class="quiz-choices"></ul>
+    <div id="quizFeedback" class="quiz-feedback" hidden></div>
+    <div class="quiz-actions">
+      <button id="submitAnswerBtn" class="btn btn-primary" disabled>回答する</button>
+      <button id="nextQuestionBtn" class="btn btn-primary" hidden>次の問題 →</button>
+      <button id="endQuizBtn" class="btn btn-ghost">終了する</button>
+    </div>
+  </div>
+
+  <div id="quizResult" class="quiz-result" hidden>
+    <h3>セッション結果</h3>
+    <div class="result-score"><span id="resultScore"></span></div>
+    <p id="resultMessage"></p>
+    <div class="quiz-actions">
+      <button id="retryQuizBtn" class="btn btn-primary">もう一度</button>
+      <button class="btn btn-ghost" data-nav="home">ホームへ戻る</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 模擬試験 ========== -->
+<section id="view-mock" class="view">
+  <div class="view-header">
+    <h2>模擬試験</h2>
+    <p class="view-sub">本番を想定したタイマー付き試験。時間内に全問を解答し、終了後にまとめて採点します。</p>
+  </div>
+
+  <div id="mockIntro" class="mock-intro">
+    <div class="mock-rules">
+      <h3>試験の進め方</h3>
+      <ul class="mock-rules-list">
+        <li>出題数 <strong id="mockRuleCount">20問</strong> / 制限時間 <strong>30分</strong></li>
+        <li>途中で解説は表示されません。全問解き終わるか時間切れで採点されます。</li>
+        <li>残り時間はヘッダー右に表示されます。残り5分で警告色に切り替わります。</li>
+        <li>未回答の問題は不正解として扱われます。</li>
+      </ul>
+      <label class="filter-toggle mock-toggle">
+        <input type="checkbox" id="mockSkipMastered" checked>
+        <span>習得済み分野を除外して出題する</span>
+      </label>
+      <div class="mock-start">
+        <button id="startMockBtn" class="btn btn-primary">模擬試験を開始する</button>
+      </div>
+    </div>
+
+    <div id="mockHistorySection" class="mock-history-section" hidden>
+      <div class="mock-history-header">
+        <h3>受験履歴</h3>
+        <button id="clearMockHistoryBtn" class="btn btn-ghost btn-sm">履歴を削除</button>
+      </div>
+      <div id="mockHistoryList" class="mock-history-list"></div>
+    </div>
+  </div>
+
+  <div id="mockArea" class="mock-area" hidden>
+    <div class="mock-header">
+      <div class="mock-progress">
+        <span id="mockProgressText" class="chip"></span>
+        <span id="mockAnsweredText" class="chip"></span>
+      </div>
+      <div id="mockTimer" class="mock-timer" aria-live="polite">30:00</div>
+    </div>
+
+    <div id="mockQuestion" class="mock-question"></div>
+    <ul id="mockChoices" class="quiz-choices"></ul>
+
+    <div class="mock-nav">
+      <button id="mockPrevBtn" class="btn btn-ghost">← 前の問題</button>
+      <button id="mockNextBtn" class="btn btn-ghost">次の問題 →</button>
+      <button id="mockSubmitBtn" class="btn btn-primary">採点する</button>
+      <button id="mockAbortBtn" class="btn btn-ghost mock-abort">中断</button>
+    </div>
+
+    <div class="mock-grid" id="mockQuestionGrid" aria-label="問題一覧"></div>
+  </div>
+
+  <div id="mockResult" class="mock-result" hidden>
+    <h3>模擬試験 結果</h3>
+    <div class="result-score"><span id="mockResultScore"></span></div>
+    <div class="mock-result-meta" id="mockResultMeta"></div>
+    <p id="mockResultMessage"></p>
+
+    <h4 class="sub-title">分野別の成績</h4>
+    <div id="mockResultBreakdown" class="stats-breakdown"></div>
+
+    <h4 class="sub-title">問題別の正誤</h4>
+    <div id="mockResultReview" class="mock-review"></div>
+
+    <div class="quiz-actions">
+      <button id="retryMockBtn" class="btn btn-primary">もう一度挑戦</button>
+      <button class="btn btn-ghost" data-nav="home">ホームへ戻る</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 分野別 ========== -->
+<section id="view-category" class="view">
+  <div class="view-header">
+    <h2>分野別学習</h2>
+    <p class="view-sub">試験範囲を分野ごとに確認できます。カードをクリックするとその分野の問題演習を始めます。</p>
+  </div>
+
+  <div class="mastered-picker">
+    <div class="mastered-picker-header">
+      <h3>あなたが習得済みの分野</h3>
+      <div class="mastered-picker-actions">
+        <button id="masteredAllBtn" class="btn btn-ghost btn-sm">全てチェック</button>
+        <button id="masteredNoneBtn" class="btn btn-ghost btn-sm">全て解除</button>
+      </div>
+    </div>
+    <p class="mastered-picker-desc">
+      すでに理解している分野にチェックしてください。チェックした分野は
+      <span class="legend-chip legend-mastered">オレンジ枠</span>
+      で表示され、「対策問題」「模擬試験」で「習得済みを除外」ONの時に出題対象から外れます。
+    </p>
+    <div id="masteredCheckboxes" class="mastered-checkboxes"></div>
+  </div>
+
+  <div id="categoryGrid" class="category-grid"></div>
+</section>
+
+<!-- ========== 学習ノート ========== -->
+<section id="view-notes" class="view">
+  <div class="view-header">
+    <h2>学習ノート</h2>
+    <p class="view-sub">頻出テーマの要点をまとめました。試験直前の見直しにも使えます。</p>
+  </div>
+  <div id="notesGrid" class="notes-grid"></div>
+</section>
+
+<!-- ========== 成績 ========== -->
+<section id="view-stats" class="view">
+  <div class="view-header">
+    <h2>学習成績</h2>
+    <p class="view-sub">これまでの演習結果を分野別に表示します。(ブラウザのローカルストレージに保存)</p>
+  </div>
+  <div class="stats-summary">
+    <div class="stats-card">
+      <div class="stats-num" id="statTotal">0</div>
+      <div class="stats-label">総回答数</div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-num" id="statCorrect">0</div>
+      <div class="stats-label">正答数</div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-num" id="statRate">—</div>
+      <div class="stats-label">正答率</div>
+    </div>
+  </div>
+  <h3 class="sub-title">分野別の正答率</h3>
+  <div id="statsBreakdown" class="stats-breakdown"></div>
+  <div class="stats-actions">
+    <button id="resetStatsBtn" class="btn btn-ghost">成績をリセット</button>
+  </div>
+</section>
+
+<!-- データロード失敗時 -->
+<div id="loadError" class="load-error" hidden>
+  <p>データの読み込みに失敗しました。ページを再読み込みしてください。</p>
+  <p class="load-error-detail" id="loadErrorDetail"></p>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <small>
+      © 基本情報技術者試験 対策サイト · 学習目的の非公式コンテンツ ·
+      <a href="https://github.com/Kazuki-0731/fe-exam-prep" rel="noopener">GitHub</a>
+    </small>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

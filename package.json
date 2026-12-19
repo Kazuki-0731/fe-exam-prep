@@ -1,0 +1,17 @@
+{
+  "name": "fe-exam-prep",
+  "version": "0.1.0",
+  "private": true,
+  "description": "基本情報技術者試験 (Fundamental Information Technology Engineer Examination / FE) 対策サイト",
+  "scripts": {
+    "dev": "python3 -m http.server 8765 --directory public",
+    "validate": "node scripts/validate-data.mjs",
+    "deploy": "wrangler pages deploy public --project-name=fe-exam-prep"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

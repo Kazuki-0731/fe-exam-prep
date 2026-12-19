@@ -1,0 +1,13 @@
+[
+  { "key": "基礎理論",     "icon": "∑", "description": "基数変換・論理演算・情報理論の基礎" },
+  { "key": "アルゴリズム", "icon": "⟳", "description": "計算量・探索・ソート・データ構造" },
+  { "key": "ハードウェア", "icon": "▣", "description": "CPU・メモリ・記憶装置・入出力" },
+  { "key": "ソフトウェア", "icon": "◪", "description": "OS・プロセス・ファイルシステム" },
+  { "key": "データベース", "icon": "⛁", "description": "関係モデル・SQL・トランザクション" },
+  { "key": "ネットワーク", "icon": "⬢", "description": "OSI参照モデル・TCP/IP・プロトコル" },
+  { "key": "セキュリティ", "icon": "⛨", "description": "暗号・認証・脆弱性・情報セキュリティ" },
+  { "key": "システム開発", "icon": "⚙", "description": "開発モデル・テスト・アジャイル" },
+  { "key": "マネジメント", "icon": "◈", "description": "プロジェクト管理・ITIL・監査" },
+  { "key": "ストラテジ",   "icon": "✦", "description": "経営戦略・企業活動・会計" },
+  { "key": "法務",         "icon": "§", "description": "知的財産権・個人情報保護・契約" }
+]
