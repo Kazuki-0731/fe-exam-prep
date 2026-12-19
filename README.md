@@ -70,6 +70,58 @@ npm run validate
 
 追加/修正したら Pull Request を送ってください。CI が `validate-data.mjs` を実行し、スキーマ違反があれば落ちます。
 
+## 問題の大量生成 (Claude API)
+
+AI (Claude) で過去問類似を分野別に生成するスクリプトを用意しています。IPA や既存過去問サイトからの転載ではなく、AI が同じ知識領域の**類似問題をゼロから生成**するので著作権的にクリーンです。
+
+### 準備
+
+[Anthropic Console](https://console.anthropic.com) で API キーを取得して環境変数に入れておきます:
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+```
+
+### 単一分野の生成
+
+```bash
+# 基礎理論を30問追加
+npm run generate 基礎理論 30
+
+# dry-run (出力だけ見て書き込まない)
+npm run generate 基礎理論 30 -- --dry-run
+
+# モデル指定 (デフォルトは claude-sonnet-5-5)
+npm run generate 基礎理論 30 -- --model claude-haiku-4-5-20251001
+```
+
+### 全分野一括生成
+
+```bash
+# 各分野30問 → 計330問
+npm run generate:all 30
+
+# 各分野280問 → 計3080問 (目標: 3000問超え)
+npm run generate:all 280
+```
+
+### コスト目安 (Sonnet 5.5)
+
+| 目標問題数 | API コスト | 所要時間 |
+|---|---|---|
+| 300問 | 約 $1-2 | 10分 |
+| 1,000問 | 約 $4-6 | 30-40分 |
+| 3,000問 | 約 $12-18 | 1-2時間 |
+
+Haiku 4.5 を使えばコストは 1/5 程度になりますが、問題の質は Sonnet の方が高めです。
+
+### 生成後の運用
+
+1. `npm run validate` で JSON スキーマチェック
+2. `npm test` で E2E 全グリーン確認
+3. `git add public/data/questions.json && git commit` で記録
+4. `git push` で Cloudflare Workers に自動デプロイ
+
 ## デプロイ (Cloudflare Workers + Static Assets)
 
 静的ファイルは Cloudflare Workers の **Static Assets** 機能で配信します。
