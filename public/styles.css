@@ -458,6 +458,13 @@ html, body {
   cursor: pointer;
 }
 
+.quiz-note {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-mute);
+}
+
 .mock-toggle {
   margin-top: 16px;
   margin-bottom: 20px;

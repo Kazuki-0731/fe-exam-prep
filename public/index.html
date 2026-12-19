@@ -107,6 +107,7 @@
       <span>習得済み分野を除外</span>
     </label>
     <button id="startQuizBtn" class="btn btn-primary">出題開始</button>
+    <p class="quiz-note">💡 問題と選択肢はセッションごとにランダム化されます (最大10問)</p>
   </div>
 
   <div id="quizArea" class="quiz-area" hidden>
@@ -156,6 +157,7 @@
       <h3>試験の進め方</h3>
       <ul class="mock-rules-list">
         <li>出題数 <strong id="mockRuleCount">20問</strong> / 制限時間 <strong>30分</strong></li>
+        <li>問題と選択肢はランダム化されます。実行ごとに異なる出題になります。</li>
         <li>途中で解説は表示されません。全問解き終わるか時間切れで採点されます。</li>
         <li>残り時間はヘッダー右に表示されます。残り5分で警告色に切り替わります。</li>
         <li>未回答の問題は不正解として扱われます。</li>

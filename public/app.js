@@ -35,6 +35,15 @@ function shuffle(arr) {
   return a;
 }
 
+// 問題の選択肢をシャッフルして、正解インデックスも移動後の位置に追従させる
+// 元データを破壊しないよう毎回コピーを返す
+function withShuffledChoices(q) {
+  const indices = shuffle(q.choices.map((_, i) => i));
+  const newChoices = indices.map((i) => q.choices[i]);
+  const newAnswer = indices.indexOf(q.answer);
+  return { ...q, choices: newChoices, answer: newAnswer };
+}
+
 function formatTime(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -369,7 +378,7 @@ function startQuiz() {
     return;
   }
 
-  quiz.queue = shuffle(pool).slice(0, Math.min(10, pool.length));
+  quiz.queue = shuffle(pool).slice(0, Math.min(10, pool.length)).map(withShuffledChoices);
   quiz.index = 0;
   quiz.correctCount = 0;
   quiz.review = [];
@@ -571,7 +580,7 @@ function startMock() {
   }
 
   const target = Math.min(MOCK_QUESTION_COUNT, pool.length);
-  mock.queue = shuffle(pool).slice(0, target);
+  mock.queue = shuffle(pool).slice(0, target).map(withShuffledChoices);
   mock.answers = new Array(target).fill(null);
   mock.index = 0;
   mock.remaining = MOCK_TIME_SECONDS;
