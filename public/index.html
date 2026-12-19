@@ -123,12 +123,20 @@
       <button id="nextQuestionBtn" class="btn btn-primary" hidden>次の問題 →</button>
       <button id="endQuizBtn" class="btn btn-ghost">終了する</button>
     </div>
+    <p class="kbd-hint">
+      <kbd>1</kbd>–<kbd>4</kbd> で選択 / <kbd>Enter</kbd> で回答・次へ
+    </p>
   </div>
 
   <div id="quizResult" class="quiz-result" hidden>
     <h3>セッション結果</h3>
     <div class="result-score"><span id="resultScore"></span></div>
     <p id="resultMessage"></p>
+
+    <h4 class="sub-title quiz-review-title">問題別の見直し</h4>
+    <p class="quiz-review-hint">不正解の問題は初期で開いています。解説を読んで理解を深めましょう。</p>
+    <div id="quizResultReview" class="mock-review"></div>
+
     <div class="quiz-actions">
       <button id="retryQuizBtn" class="btn btn-primary">もう一度</button>
       <button class="btn btn-ghost" data-nav="home">ホームへ戻る</button>
@@ -151,6 +159,8 @@
         <li>途中で解説は表示されません。全問解き終わるか時間切れで採点されます。</li>
         <li>残り時間はヘッダー右に表示されます。残り5分で警告色に切り替わります。</li>
         <li>未回答の問題は不正解として扱われます。</li>
+        <li>キーボード: <kbd>1</kbd>–<kbd>4</kbd> で選択 / <kbd>←</kbd> <kbd>→</kbd> で問題移動</li>
+        <li>試験中は他ページへの移動・タブクローズに警告が出ます。</li>
       </ul>
       <label class="filter-toggle mock-toggle">
         <input type="checkbox" id="mockSkipMastered" checked>
@@ -188,6 +198,9 @@
       <button id="mockSubmitBtn" class="btn btn-primary">採点する</button>
       <button id="mockAbortBtn" class="btn btn-ghost mock-abort">中断</button>
     </div>
+    <p class="kbd-hint">
+      <kbd>1</kbd>–<kbd>4</kbd> で選択 / <kbd>←</kbd> <kbd>→</kbd> で問題移動
+    </p>
 
     <div class="mock-grid" id="mockQuestionGrid" aria-label="問題一覧"></div>
   </div>
@@ -273,10 +286,292 @@
   </div>
 </section>
 
+<!-- 学習ノート詳細 モーダル -->
+<div id="noteDetail" class="note-modal" hidden aria-modal="true" role="dialog" aria-labelledby="noteDetailTitle">
+  <div class="note-modal-backdrop" data-close></div>
+  <div class="note-modal-panel">
+    <button class="note-modal-close" aria-label="閉じる" data-close>×</button>
+    <div class="note-modal-category" id="noteDetailCategory"></div>
+    <h2 class="note-modal-title" id="noteDetailTitle"></h2>
+    <div class="note-modal-illustration" id="noteDetailIllustration" hidden></div>
+    <div class="note-modal-sections" id="noteDetailSections"></div>
+  </div>
+</div>
+
+<!-- 共通 SVG アイコン・イラスト -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 基数変換 -->
+    <symbol id="ill-radix-convert" viewBox="0 0 440 200">
+      <rect x="20" y="20" width="400" height="160" rx="12" fill="var(--surface-alt)" stroke="var(--border)"/>
+      <text x="40" y="58" font-size="14" fill="var(--text-dim)">1101(2) =</text>
+      <g font-family="monospace" font-size="16">
+        <g transform="translate(140,40)">
+          <rect width="56" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="28" y="24" text-anchor="middle" fill="var(--accent)" font-weight="700">1</text>
+          <text x="28" y="44" text-anchor="middle" fill="var(--text-dim)" font-size="11">×2³=8</text>
+        </g>
+        <g transform="translate(205,40)">
+          <rect width="56" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="28" y="24" text-anchor="middle" fill="var(--accent)" font-weight="700">1</text>
+          <text x="28" y="44" text-anchor="middle" fill="var(--text-dim)" font-size="11">×2²=4</text>
+        </g>
+        <g transform="translate(270,40)">
+          <rect width="56" height="56" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="28" y="24" text-anchor="middle" fill="var(--text-mute)" font-weight="700">0</text>
+          <text x="28" y="44" text-anchor="middle" fill="var(--text-mute)" font-size="11">×2¹=0</text>
+        </g>
+        <g transform="translate(335,40)">
+          <rect width="56" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="28" y="24" text-anchor="middle" fill="var(--accent)" font-weight="700">1</text>
+          <text x="28" y="44" text-anchor="middle" fill="var(--text-dim)" font-size="11">×2⁰=1</text>
+        </g>
+      </g>
+      <text x="220" y="140" text-anchor="middle" font-size="18" fill="var(--text)">= 8 + 4 + 0 + 1 = <tspan font-weight="700" fill="var(--accent)">13</tspan></text>
+      <text x="220" y="170" text-anchor="middle" font-size="12" fill="var(--text-dim)">右端を 2⁰、左へ進むごとに 2 の指数が増える</text>
+    </symbol>
+
+    <!-- ソート計算量 -->
+    <symbol id="ill-sort-complexity" viewBox="0 0 440 240">
+      <g font-family="monospace" font-size="12" fill="var(--text)">
+        <text x="20" y="30" font-size="13" fill="var(--text-dim)">入力サイズ n に対する計算量の比較</text>
+
+        <g transform="translate(40,60)">
+          <rect width="50" height="40" fill="var(--danger-soft)" stroke="var(--danger)" rx="4"/>
+          <text x="25" y="25" text-anchor="middle" fill="var(--danger)" font-weight="700">O(n²)</text>
+          <text x="25" y="55" text-anchor="middle" fill="var(--text-dim)" font-size="11">バブル</text>
+          <text x="25" y="68" text-anchor="middle" fill="var(--text-dim)" font-size="11">選択・挿入</text>
+        </g>
+
+        <g transform="translate(130,60)">
+          <rect width="50" height="40" fill="var(--success-soft)" stroke="var(--success)" rx="4"/>
+          <text x="25" y="25" text-anchor="middle" fill="var(--success)" font-weight="700">O(n log n)</text>
+          <text x="25" y="55" text-anchor="middle" fill="var(--text-dim)" font-size="11">クイック</text>
+          <text x="25" y="68" text-anchor="middle" fill="var(--text-dim)" font-size="11">マージ・ヒープ</text>
+        </g>
+
+        <g transform="translate(220,60)">
+          <rect width="50" height="40" fill="var(--accent-soft)" stroke="var(--accent)" rx="4"/>
+          <text x="25" y="25" text-anchor="middle" fill="var(--accent)" font-weight="700">O(n)</text>
+          <text x="25" y="55" text-anchor="middle" fill="var(--text-dim)" font-size="11">線形探索</text>
+        </g>
+
+        <g transform="translate(310,60)">
+          <rect width="50" height="40" fill="var(--accent-soft)" stroke="var(--accent)" rx="4"/>
+          <text x="25" y="25" text-anchor="middle" fill="var(--accent)" font-weight="700">O(log n)</text>
+          <text x="25" y="55" text-anchor="middle" fill="var(--text-dim)" font-size="11">二分探索</text>
+        </g>
+
+        <text x="20" y="150" font-size="12" fill="var(--text-dim)">安定ソート (順序が保たれる): マージ・挿入・バブル</text>
+        <text x="20" y="170" font-size="12" fill="var(--text-dim)">不安定ソート: クイック・ヒープ・選択</text>
+        <text x="20" y="200" font-size="12" fill="var(--text-dim)">クイックは最悪 O(n²) に劣化。マージは追加メモリ必要。</text>
+      </g>
+    </symbol>
+
+    <!-- 記憶階層 -->
+    <symbol id="ill-memory-hierarchy" viewBox="0 0 440 280">
+      <g font-family="sans-serif" font-size="12" fill="var(--text)">
+        <text x="220" y="20" text-anchor="middle" font-size="13" fill="var(--text-dim)">上: 高速・小容量・高価 ／ 下: 低速・大容量・安価</text>
+        <!-- pyramid -->
+        <polygon points="200,40 240,40 260,80 180,80" fill="var(--accent)" stroke="var(--accent)"/>
+        <text x="220" y="65" text-anchor="middle" fill="white" font-weight="700" font-size="11">レジスタ</text>
+
+        <polygon points="180,80 260,80 280,120 160,120" fill="var(--accent-dim)" stroke="var(--accent)"/>
+        <text x="220" y="105" text-anchor="middle" fill="white" font-weight="700" font-size="11">キャッシュ L1/L2/L3</text>
+
+        <polygon points="160,120 280,120 300,170 140,170" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="220" y="150" text-anchor="middle" fill="var(--accent)" font-weight="700" font-size="12">主記憶 (RAM / DRAM)</text>
+
+        <polygon points="140,170 300,170 320,220 120,220" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="220" y="200" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="12">補助記憶 (SSD)</text>
+
+        <polygon points="120,220 320,220 340,265 100,265" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="220" y="248" text-anchor="middle" fill="var(--text-dim)" font-weight="700" font-size="12">補助記憶 (HDD / テープ)</text>
+
+        <!-- speed arrow -->
+        <line x1="60" y1="50" x2="60" y2="255" stroke="var(--text-dim)" stroke-width="1"/>
+        <polygon points="54,50 60,38 66,50" fill="var(--text-dim)"/>
+        <text x="40" y="150" font-size="11" fill="var(--text-dim)" transform="rotate(-90,40,150)">高速 ← → 低速</text>
+
+        <line x1="380" y1="255" x2="380" y2="50" stroke="var(--text-dim)" stroke-width="1"/>
+        <polygon points="374,255 380,267 386,255" fill="var(--text-dim)"/>
+        <text x="400" y="150" font-size="11" fill="var(--text-dim)" transform="rotate(-90,400,150)">小 ← 容量 → 大</text>
+      </g>
+    </symbol>
+
+    <!-- 正規化 -->
+    <symbol id="ill-normalization" viewBox="0 0 440 220">
+      <g font-family="sans-serif" font-size="12" fill="var(--text)">
+        <g transform="translate(20,40)">
+          <rect width="110" height="120" rx="8" fill="var(--danger-soft)" stroke="var(--danger)"/>
+          <text x="55" y="22" text-anchor="middle" font-weight="700" fill="var(--danger)">非正規形</text>
+          <text x="55" y="48" text-anchor="middle" font-size="11" fill="var(--text-dim)">1セルに</text>
+          <text x="55" y="64" text-anchor="middle" font-size="11" fill="var(--text-dim)">複数値</text>
+          <text x="55" y="92" text-anchor="middle" font-family="monospace" font-size="11" fill="var(--text-mute)">商品A, 商品B</text>
+        </g>
+
+        <g font-size="14" fill="var(--text-dim)">
+          <text x="145" y="105" font-weight="700">→</text>
+          <text x="265" y="105" font-weight="700">→</text>
+          <text x="385" y="105" font-weight="700">→</text>
+        </g>
+
+        <g transform="translate(160,40)">
+          <rect width="90" height="120" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="45" y="22" text-anchor="middle" font-weight="700" fill="var(--accent)">1NF</text>
+          <text x="45" y="48" text-anchor="middle" font-size="11" fill="var(--text-dim)">繰り返しを</text>
+          <text x="45" y="64" text-anchor="middle" font-size="11" fill="var(--text-dim)">行に分離</text>
+        </g>
+
+        <g transform="translate(280,40)">
+          <rect width="90" height="120" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="45" y="22" text-anchor="middle" font-weight="700" fill="var(--accent)">2NF</text>
+          <text x="45" y="48" text-anchor="middle" font-size="11" fill="var(--text-dim)">部分関数</text>
+          <text x="45" y="64" text-anchor="middle" font-size="11" fill="var(--text-dim)">従属を排除</text>
+        </g>
+
+        <g transform="translate(400,40)"></g>
+        <g transform="translate(400,40)">
+          <rect x="-5" width="30" height="120" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(390,40)">
+          <rect width="40" height="120" rx="8" fill="var(--success-soft)" stroke="var(--success)"/>
+          <text x="20" y="22" text-anchor="middle" font-weight="700" fill="var(--success)">3NF</text>
+          <text x="20" y="48" text-anchor="middle" font-size="10" fill="var(--text-dim)">推移関数</text>
+          <text x="20" y="64" text-anchor="middle" font-size="10" fill="var(--text-dim)">従属を排除</text>
+        </g>
+
+        <text x="220" y="200" text-anchor="middle" font-size="11" fill="var(--text-dim)">FE試験では第3正規形までを押さえる</text>
+      </g>
+    </symbol>
+
+    <!-- OSI 7層 -->
+    <symbol id="ill-osi-model" viewBox="0 0 440 320">
+      <g font-family="sans-serif" font-size="12" fill="var(--text)">
+        <text x="20" y="20" font-size="13" fill="var(--text-dim)">下から 1 〜 7 層 (覚え方: 物・デ・ネ・ト・セ・プ・ア)</text>
+        <g>
+          <rect x="60" y="40" width="320" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="80" y="62" font-weight="700" fill="var(--accent)">7</text>
+          <text x="110" y="62" font-weight="700">アプリケーション層</text>
+          <text x="370" y="62" text-anchor="end" font-size="11" fill="var(--text-dim)">HTTP / DNS / SMTP</text>
+
+          <rect x="60" y="78" width="320" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="80" y="100" font-weight="700" fill="var(--accent)">6</text>
+          <text x="110" y="100" font-weight="700">プレゼンテーション層</text>
+          <text x="370" y="100" text-anchor="end" font-size="11" fill="var(--text-dim)">暗号化 / 圧縮 / 文字コード変換</text>
+
+          <rect x="60" y="116" width="320" height="34" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="80" y="138" font-weight="700" fill="var(--accent)">5</text>
+          <text x="110" y="138" font-weight="700">セッション層</text>
+          <text x="370" y="138" text-anchor="end" font-size="11" fill="var(--text-dim)">通信の開始・終了管理</text>
+
+          <rect x="60" y="154" width="320" height="34" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="80" y="176" font-weight="700" fill="var(--accent-dim)">4</text>
+          <text x="110" y="176" font-weight="700">トランスポート層</text>
+          <text x="370" y="176" text-anchor="end" font-size="11" fill="var(--text-dim)">TCP / UDP</text>
+
+          <rect x="60" y="192" width="320" height="34" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="80" y="214" font-weight="700" fill="var(--accent-dim)">3</text>
+          <text x="110" y="214" font-weight="700">ネットワーク層</text>
+          <text x="370" y="214" text-anchor="end" font-size="11" fill="var(--text-dim)">IP / ルータ / IPアドレス</text>
+
+          <rect x="60" y="230" width="320" height="34" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="80" y="252" font-weight="700" fill="var(--accent-dim)">2</text>
+          <text x="110" y="252" font-weight="700">データリンク層</text>
+          <text x="370" y="252" text-anchor="end" font-size="11" fill="var(--text-dim)">Ethernet / スイッチ / MAC</text>
+
+          <rect x="60" y="268" width="320" height="34" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="80" y="290" font-weight="700" fill="var(--accent-dim)">1</text>
+          <text x="110" y="290" font-weight="700">物理層</text>
+          <text x="370" y="290" text-anchor="end" font-size="11" fill="var(--text-dim)">ケーブル / リピーター</text>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- 公開鍵暗号 -->
+    <symbol id="ill-public-key" viewBox="0 0 440 260">
+      <g font-family="sans-serif" font-size="12" fill="var(--text)">
+        <!-- Sender -->
+        <circle cx="60" cy="60" r="28" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="60" y="65" text-anchor="middle" fill="var(--accent)" font-weight="700">送信者</text>
+        <!-- Receiver -->
+        <circle cx="380" cy="60" r="28" fill="var(--success-soft)" stroke="var(--success)"/>
+        <text x="380" y="65" text-anchor="middle" fill="var(--success)" font-weight="700">受信者</text>
+
+        <!-- step 1: encrypt with receiver's public key -->
+        <text x="60" y="120" text-anchor="middle" font-size="11" fill="var(--text-dim)">平文メッセージ</text>
+        <rect x="35" y="130" width="50" height="30" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="60" y="150" text-anchor="middle" font-family="monospace" font-size="11" fill="var(--text)">hello</text>
+
+        <!-- arrow with key -->
+        <g>
+          <path d="M 90 160 L 350 160" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+          <text x="220" y="150" text-anchor="middle" font-size="11" fill="var(--text-dim)">受信者の公開鍵で暗号化</text>
+          <rect x="195" y="165" width="50" height="22" rx="3" fill="var(--warn)" opacity="0.2" stroke="var(--warn)"/>
+          <text x="220" y="180" text-anchor="middle" font-size="11" fill="var(--warn)" font-weight="700">🔑 公開鍵</text>
+        </g>
+
+        <!-- cipher box near receiver -->
+        <rect x="320" y="200" width="100" height="30" rx="4" fill="var(--danger-soft)" stroke="var(--danger)"/>
+        <text x="370" y="220" text-anchor="middle" font-family="monospace" font-size="11" fill="var(--danger)">x7#dKf%2@</text>
+
+        <text x="370" y="250" text-anchor="middle" font-size="11" fill="var(--text-dim)">受信者の秘密鍵でのみ復号可能</text>
+      </g>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+    </symbol>
+
+    <!-- PPM -->
+    <symbol id="ill-ppm-matrix" viewBox="0 0 440 320">
+      <g font-family="sans-serif" font-size="12" fill="var(--text)">
+        <!-- axes labels -->
+        <text x="30" y="30" font-size="13" fill="var(--text-dim)" font-weight="700">↑ 市場成長率 高</text>
+        <text x="30" y="300" font-size="13" fill="var(--text-dim)" font-weight="700">↓ 市場成長率 低</text>
+        <text x="60" y="320" font-size="13" fill="var(--text-dim)" font-weight="700">← 市場占有率 低</text>
+        <text x="420" y="320" text-anchor="end" font-size="13" fill="var(--text-dim)" font-weight="700">市場占有率 高 →</text>
+
+        <!-- quadrants -->
+        <!-- top-left: 問題児 -->
+        <rect x="60" y="50" width="170" height="110" rx="8" fill="var(--warn)" opacity="0.15" stroke="var(--warn)"/>
+        <text x="145" y="90" text-anchor="middle" font-weight="700" font-size="15" fill="var(--warn)">問題児</text>
+        <text x="145" y="115" text-anchor="middle" font-size="11" fill="var(--text-dim)">成長率: 高 / 占有率: 低</text>
+        <text x="145" y="138" text-anchor="middle" font-size="11" fill="var(--text-dim)">投資継続か撤退か判断</text>
+
+        <!-- top-right: 花形 -->
+        <rect x="240" y="50" width="170" height="110" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)"/>
+        <text x="325" y="90" text-anchor="middle" font-weight="700" font-size="15" fill="var(--accent)">花形 (Star)</text>
+        <text x="325" y="115" text-anchor="middle" font-size="11" fill="var(--text-dim)">成長率: 高 / 占有率: 高</text>
+        <text x="325" y="138" text-anchor="middle" font-size="11" fill="var(--text-dim)">成長投資を継続</text>
+
+        <!-- bottom-left: 負け犬 -->
+        <rect x="60" y="170" width="170" height="110" rx="8" fill="var(--danger)" opacity="0.1" stroke="var(--danger)"/>
+        <text x="145" y="210" text-anchor="middle" font-weight="700" font-size="15" fill="var(--danger)">負け犬</text>
+        <text x="145" y="235" text-anchor="middle" font-size="11" fill="var(--text-dim)">成長率: 低 / 占有率: 低</text>
+        <text x="145" y="258" text-anchor="middle" font-size="11" fill="var(--text-dim)">撤退検討</text>
+
+        <!-- bottom-right: 金のなる木 -->
+        <rect x="240" y="170" width="170" height="110" rx="8" fill="var(--success)" opacity="0.15" stroke="var(--success)"/>
+        <text x="325" y="210" text-anchor="middle" font-weight="700" font-size="15" fill="var(--success)">金のなる木</text>
+        <text x="325" y="235" text-anchor="middle" font-size="11" fill="var(--text-dim)">成長率: 低 / 占有率: 高</text>
+        <text x="325" y="258" text-anchor="middle" font-size="11" fill="var(--text-dim)">現金源 → 他事業に投資</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <!-- データロード失敗時 -->
 <div id="loadError" class="load-error" hidden>
   <p>データの読み込みに失敗しました。ページを再読み込みしてください。</p>
   <p class="load-error-detail" id="loadErrorDetail"></p>
+</div>
+
+<!-- 初回ローディング -->
+<div id="initialLoading" class="initial-loading" hidden>
+  <div class="spinner" aria-hidden="true"></div>
+  <p>読み込み中...</p>
 </div>
 
 </main>

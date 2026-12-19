@@ -655,13 +655,33 @@ html, body {
    結果画面
    ============================================================ */
 .quiz-result {
-  text-align: center;
-  padding: 48px 32px;
+  text-align: left;
+  padding: 36px 32px;
 }
 
 .quiz-result h3 {
   margin: 0 0 20px;
   font-size: 22px;
+  text-align: center;
+}
+
+.quiz-result .result-score {
+  text-align: center;
+}
+
+.quiz-result > #resultMessage {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.quiz-review-title {
+  margin-top: 16px;
+}
+
+.quiz-review-hint {
+  font-size: 12px;
+  color: var(--text-mute);
+  margin: 0 0 12px;
 }
 
 .result-score {
@@ -1392,6 +1412,211 @@ html, body {
 
 .mock-history-bar-fill.pass {
   background: var(--success);
+}
+
+/* ============================================================
+   学習ノート — クリック可能カード + 詳細モーダル
+   ============================================================ */
+.note-card-clickable {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.note-card-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--accent-dim);
+}
+
+.note-card-clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.note-more {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.note-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.note-modal[hidden] {
+  display: none !important;
+}
+
+.note-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s ease;
+}
+
+.note-modal-panel {
+  position: relative;
+  max-width: 680px;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px 36px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.2s ease;
+}
+
+.note-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 22px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  padding: 0;
+}
+
+.note-modal-close:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.note-modal-category {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.note-modal-title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.note-modal-illustration {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.note-modal-illustration[hidden] {
+  display: none !important;
+}
+
+.note-illustration {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.note-modal-sections {
+  display: grid;
+  gap: 20px;
+}
+
+.note-section h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.note-section p {
+  margin: 0;
+  color: var(--text-dim);
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+/* ============================================================
+   初回ローディング
+   ============================================================ */
+.initial-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  grid-auto-flow: row;
+  background: var(--bg);
+  color: var(--text-dim);
+}
+
+/* hidden 属性でも CSS の display: grid が勝つのを防ぐ */
+.initial-loading[hidden] {
+  display: none !important;
+}
+
+.initial-loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.initial-loading p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* キーボード選択時のフォーカスフィードバック */
+.quiz-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.kbd-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--text-mute);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 1.4;
 }
 
 /* ============================================================

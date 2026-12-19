@@ -5,3 +5,8 @@ dist/
 .env
 .env.*
 *.log
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/

@@ -114,6 +114,16 @@ function pushMockHistory(entry) {
 // ビュー切替
 // ------------------------------------------------------------
 function navigateTo(name) {
+  // 模擬試験実行中は離脱を確認
+  if (mock.running && name !== "mock") {
+    if (!confirm("模擬試験を実行中です。移動すると回答が破棄されますが、よろしいですか？")) {
+      window.history.replaceState(null, "", "#mock");
+      return;
+    }
+    stopMockTimer();
+    mock.running = false;
+  }
+
   $$(".view").forEach((v) => v.classList.remove("active"));
   const target = document.getElementById(`view-${name}`);
   if (target) target.classList.add("active");
@@ -221,6 +231,7 @@ function renderCategoryGrid() {
 
 function initMasteredBulkButtons() {
   $("#masteredAllBtn").addEventListener("click", () => {
+    if (!confirm("全分野を習得済みにすると、「習得済みを除外」ON時に出題対象が無くなります。よろしいですか？")) return;
     const set = new Set(CATEGORIES.map((c) => c.key));
     saveMastered(set);
     renderCategories();
@@ -238,13 +249,80 @@ function initMasteredBulkButtons() {
 // ------------------------------------------------------------
 function renderNotes() {
   const grid = $("#notesGrid");
-  grid.innerHTML = STUDY_NOTES.map((n) => `
-    <article class="note-card">
-      <div class="note-category">${n.category}</div>
-      <h3>${n.title}</h3>
-      <p>${n.content}</p>
-    </article>
+  grid.innerHTML = STUDY_NOTES.map((n, i) => {
+    const hasDetails = !!(n.details && n.details.sections && n.details.sections.length);
+    return `
+      <article class="note-card ${hasDetails ? "note-card-clickable" : ""}" ${hasDetails ? `data-note-index="${i}" role="button" tabindex="0"` : ""}>
+        <div class="note-category">${n.category}</div>
+        <h3>${n.title}</h3>
+        <p>${n.content}</p>
+        ${hasDetails ? `<div class="note-more">詳しく見る →</div>` : ""}
+      </article>
+    `;
+  }).join("");
+  grid.querySelectorAll(".note-card-clickable").forEach((el) => {
+    el.addEventListener("click", () => openNoteDetail(parseInt(el.dataset.noteIndex, 10)));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openNoteDetail(parseInt(el.dataset.noteIndex, 10));
+      }
+    });
+  });
+}
+
+// ------------------------------------------------------------
+// ノート詳細モーダル
+// ------------------------------------------------------------
+function openNoteDetail(index) {
+  const n = STUDY_NOTES[index];
+  if (!n || !n.details) return;
+
+  $("#noteDetailCategory").textContent = n.category;
+  $("#noteDetailTitle").textContent = n.title;
+
+  const illuEl = $("#noteDetailIllustration");
+  if (n.details.illustration) {
+    illuEl.hidden = false;
+    illuEl.innerHTML = `
+      <svg class="note-illustration" aria-hidden="true">
+        <use href="#ill-${n.details.illustration}"></use>
+      </svg>
+    `;
+  } else {
+    illuEl.hidden = true;
+    illuEl.innerHTML = "";
+  }
+
+  $("#noteDetailSections").innerHTML = n.details.sections.map((s) => `
+    <section class="note-section">
+      <h3>${s.heading}</h3>
+      <p>${s.body}</p>
+    </section>
   `).join("");
+
+  const modal = $("#noteDetail");
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeNoteDetail() {
+  $("#noteDetail").hidden = true;
+  document.body.style.overflow = "";
+}
+
+function initNoteDetailModal() {
+  const modal = $("#noteDetail");
+  modal.addEventListener("click", (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.close !== undefined) {
+      closeNoteDetail();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#noteDetail").hidden) {
+      closeNoteDetail();
+    }
+  });
 }
 
 // ------------------------------------------------------------
@@ -257,6 +335,7 @@ const quiz = {
   current: null,
   selected: null,
   answered: false,
+  review: [],  // 問題別の正誤レコード (結果画面の見直し用)
 };
 
 function initQuizControls() {
@@ -293,6 +372,7 @@ function startQuiz() {
   quiz.queue = shuffle(pool).slice(0, Math.min(10, pool.length));
   quiz.index = 0;
   quiz.correctCount = 0;
+  quiz.review = [];
 
   $("#quizResult").hidden = true;
   $("#quizArea").hidden = false;
@@ -342,6 +422,7 @@ function submitAnswer() {
 
   if (isCorrect) quiz.correctCount += 1;
   recordAnswer(quiz.current.category, isCorrect);
+  quiz.review.push({ q: quiz.current, sel: quiz.selected, isCorrect });
 
   $$(".quiz-choice").forEach((el) => {
     const idx = parseInt(el.dataset.idx, 10);
@@ -397,6 +478,29 @@ function showResult() {
   else if (pct >= 40) msg = "もう少し。該当分野の学習ノートで要点を確認しましょう。";
   else msg = "まずは学習ノートで基礎を固めてから再チャレンジしましょう。";
   $("#resultMessage").textContent = msg;
+
+  // 問題別の見直し
+  const markers = ["ア", "イ", "ウ", "エ"];
+  const reviewHtml = quiz.review.map((r, i) => {
+    const ans = r.sel === null ? "未回答" : markers[r.sel];
+    const correctMark = markers[r.q.answer];
+    const open = r.isCorrect ? "" : "open";
+    return `
+      <details class="mock-review-item ${r.isCorrect ? "correct" : "incorrect"}" ${open}>
+        <summary>
+          <span class="review-no">Q${i + 1}</span>
+          <span class="review-cat chip">${r.q.category}</span>
+          <span class="review-status">${r.isCorrect ? "◎ 正解" : "× 不正解"}</span>
+          <span class="review-summary-text">${r.q.question}</span>
+        </summary>
+        <div class="review-body">
+          <p><strong>あなたの回答:</strong> ${ans} / <strong>正解:</strong> ${correctMark}</p>
+          <p class="feedback-text">${r.q.explanation}</p>
+        </div>
+      </details>
+    `;
+  }).join("");
+  $("#quizResultReview").innerHTML = reviewHtml;
 }
 
 function endQuiz() {
@@ -746,6 +850,74 @@ function initStatsPage() {
 }
 
 // ------------------------------------------------------------
+// キーボードショートカット
+// ------------------------------------------------------------
+// 1-4: 選択肢を選ぶ
+// Enter: 回答する / 次へ進む
+// ← / →: 模擬試験で問題間移動
+function initKeyboardShortcuts() {
+  document.addEventListener("keydown", (e) => {
+    // フォーム要素上では無効化
+    if (e.target && e.target.matches && e.target.matches("input, select, textarea, button")) return;
+
+    const quizView = document.getElementById("view-quiz");
+    const mockView = document.getElementById("view-mock");
+    const quizActive = quizView && quizView.classList.contains("active") && !$("#quizArea").hidden;
+    const mockActive = mockView && mockView.classList.contains("active") && !$("#mockArea").hidden;
+    if (!quizActive && !mockActive) return;
+
+    const digit = { "1": 0, "2": 1, "3": 2, "4": 3 }[e.key];
+
+    if (quizActive) {
+      if (digit !== undefined && !quiz.answered) {
+        const choices = document.querySelectorAll("#quizChoices .quiz-choice");
+        if (choices[digit]) {
+          choices[digit].click();
+          e.preventDefault();
+        }
+      } else if (e.key === "Enter") {
+        if (!quiz.answered && quiz.selected !== null) {
+          $("#submitAnswerBtn").click();
+          e.preventDefault();
+        } else if (quiz.answered) {
+          $("#nextQuestionBtn").click();
+          e.preventDefault();
+        }
+      }
+      return;
+    }
+
+    if (mockActive) {
+      if (digit !== undefined) {
+        const choices = document.querySelectorAll("#mockChoices .quiz-choice");
+        if (choices[digit]) {
+          choices[digit].click();
+          e.preventDefault();
+        }
+      } else if (e.key === "ArrowLeft") {
+        mockGoto(mock.index - 1);
+        e.preventDefault();
+      } else if (e.key === "ArrowRight") {
+        mockGoto(mock.index + 1);
+        e.preventDefault();
+      }
+    }
+  });
+}
+
+// ------------------------------------------------------------
+// 離脱警告 (模擬試験中)
+// ------------------------------------------------------------
+function initBeforeUnloadGuard() {
+  window.addEventListener("beforeunload", (e) => {
+    if (mock.running) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+}
+
+// ------------------------------------------------------------
 // データロード & 起動
 // ------------------------------------------------------------
 async function loadData() {
@@ -769,22 +941,39 @@ function showLoadError(err) {
 
 document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
+  const loading = document.getElementById("initialLoading");
   try {
+    if (loading) loading.hidden = false;
     await loadData();
   } catch (err) {
     showLoadError(err);
+    if (loading) loading.hidden = true;
     return;
+  } finally {
+    if (loading) loading.hidden = true;
   }
   bindNavigation();
   initQuizControls();
   initMockControls();
   initStatsPage();
   initMasteredBulkButtons();
+  initKeyboardShortcuts();
+  initBeforeUnloadGuard();
+  initNoteDetailModal();
 
   renderCategories();
   renderNotes();
 
-  const hash = window.location.hash.replace("#", "");
-  const valid = ["home", "quiz", "mock", "category", "notes", "stats"];
-  navigateTo(valid.includes(hash) ? hash : "home");
+  // データロード完了フラグ (E2E用)
+  document.documentElement.dataset.appReady = "true";
+
+  const VALID_VIEWS = ["home", "quiz", "mock", "category", "notes", "stats"];
+  const resolveHash = () => {
+    const h = window.location.hash.replace("#", "");
+    return VALID_VIEWS.includes(h) ? h : "home";
+  };
+  navigateTo(resolveHash());
+
+  // ブラウザ戻る/進む・ハッシュ直指定でも View を切り替え
+  window.addEventListener("hashchange", () => navigateTo(resolveHash()));
 });
