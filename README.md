@@ -68,22 +68,26 @@ npm run validate
 
 追加/修正したら Pull Request を送ってください。CI が `validate-data.mjs` を実行し、スキーマ違反があれば落ちます。
 
-## デプロイ (Cloudflare Pages)
+## デプロイ (Cloudflare Workers + Static Assets)
+
+静的ファイルは Cloudflare Workers の **Static Assets** 機能で配信します。
+`wrangler.jsonc` の `assets.directory` が `./public` を指しているため、Worker スクリプトは不要です。
 
 ### 初回セットアップ
-1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git
-2. この GitHub リポジトリを選択
+1. Cloudflare Dashboard → Workers & Pages → **Create** → Workers (または "Create an app")
+2. **Connect to Git** でこのリポジトリを選択
 3. ビルド設定:
-   - **Framework preset**: None
    - **Build command**: (空欄)
-   - **Build output directory**: `public`
+   - **Deploy command**: `npx wrangler deploy`
+   - **Preview command**: `npx wrangler deploy`
+   - **Enable Preview builds**: ON
 4. Deploy
 
-以降は `main` ブランチへの push で自動デプロイ、Pull Request で preview URL が払い出されます。
+以降は `main` ブランチへの push で自動デプロイ、Pull Request で preview URL (`*.workers.dev`) が払い出されます。
 
 ### CLI からの手動デプロイ
 ```bash
-npx wrangler pages deploy public --project-name=fe-exam-prep
+npx wrangler deploy
 ```
 
 ## ライセンス
