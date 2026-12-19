@@ -3,6 +3,8 @@
 基本情報技術者試験 (Fundamental Information Technology Engineer Examination / **FE**) の対策学習サイト。
 CBT方式に対応し、**習得済み分野をスキップして要対策分野に集中できる** のが特徴です。
 
+🌐 **Live**: https://fe-exam-prep.charisma-engineer.workers.dev
+
 - 分野別の対策問題 (1問ずつ即時解説)
 - タイマー付き模擬試験 (一括採点 + 分野別振り返り + 受験履歴)
 - 学習ノート (重要用語・公式のまとめ)
