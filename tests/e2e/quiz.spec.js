@@ -70,4 +70,29 @@ test.describe("対策問題", () => {
     expect(stats["基礎理論"]).toBeDefined();
     expect(stats["基礎理論"].total).toBe(1);
   });
+
+  test("全問回答後、結果画面に問題別見直しが表示される", async ({ page }) => {
+    await page.locator("#quizCategory").selectOption("基礎理論");
+    await page.getByRole("button", { name: "出題開始" }).click();
+
+    // 10問 (基礎理論のプールが10問未満なら1問減る) を回答
+    for (let i = 0; i < 10; i++) {
+      const choices = page.locator("#quizChoices .quiz-choice");
+      if ((await choices.count()) === 0) break;
+      await choices.first().click();
+      await page.getByRole("button", { name: "回答する" }).click();
+      const next = page.locator("#nextQuestionBtn");
+      await expect(next).toBeVisible();
+      await next.click();
+    }
+
+    // 結果画面と、問題別の見直しに details 要素が並ぶ
+    await expect(page.locator("#quizResult")).toBeVisible();
+    const items = page.locator("#quizResultReview .mock-review-item");
+    const count = await items.count();
+    expect(count).toBeGreaterThanOrEqual(1);
+    // 各 details には Q番号 と 正解/不正解 ステータスが表示される
+    await expect(items.first().locator(".review-no")).toContainText(/Q\d+/);
+    await expect(items.first().locator(".review-status")).toContainText(/正解|不正解/);
+  });
 });
